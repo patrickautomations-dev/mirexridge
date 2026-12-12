@@ -1,0 +1,146 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Transaction;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+
+class AdminUserController extends Controller
+{
+    public function index(Request $request)
+    {
+        $q = trim((string) $request->query('q', ''));
+        $usersQuery = User::query()->latest();
+        if ($q !== '') {
+            $usersQuery->where(function ($query) use ($q) {
+                $query->where('name', 'like', "%{$q}%")
+                    ->orWhere('email', 'like', "%{$q}%")
+                    ->orWhere('username', 'like', "%{$q}%")
+                    ->orWhere('country', 'like', "%{$q}%");
+            });
+        }
+
+        return view('admin.users', [
+            'users' => $usersQuery->paginate(20)->withQueryString(),
+            'q' => $q,
+        ]);
+    }
+
+    public function show(User $user)
+    {
+        $user->load(['transactions' => fn ($q) => $q->latest()->limit(20)]);
+
+        return view('admin.user-show', [
+            'managedUser' => $user,
+            'transactions' => $user->transactions,
+        ]);
+    }
+
+    public function update(Request $request, User $user)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'username' => ['nullable', 'string', 'max:255', 'alpha_dash', Rule::unique('users', 'username')->ignore($user->id)],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            'country' => ['nullable', 'string', 'max:255'],
+            'account_type' => ['nullable', 'string', 'max:255'],
+            'balance' => ['required', 'numeric', 'min:0'],
+            'total_deposits' => ['required', 'numeric', 'min:0'],
+            'total_withdrawals' => ['required', 'numeric', 'min:0'],
+            'total_profit' => ['required', 'numeric', 'min:0'],
+            'is_admin' => ['nullable', 'boolean'],
+        ]);
+
+        $validated['is_admin'] = $request->boolean('is_admin');
+        $user->fill($validated)->save();
+
+        return back()->with('toast', 'User account updated successfully.')->with('toast_type', 'success');
+    }
+
+    public function storeTransaction(Request $request, User $user)
+    {
+        $validated = $request->validate([
+            'type' => ['required', Rule::in(['deposit', 'withdraw', 'earnings', 'investment'])],
+            'amount' => ['required', 'numeric', 'min:0.01'],
+            'title' => ['required', 'string', 'max:255'],
+            'details' => ['nullable', 'string', 'max:500'],
+            'status' => ['required', Rule::in(['Pending', 'Approved', 'Rejected'])],
+        ]);
+
+        try {
+            DB::transaction(function () use ($validated, $user, $request) {
+                $lockedUser = User::lockForUpdate()->findOrFail($user->id);
+                $tx = new Transaction();
+                $tx->user_id = $lockedUser->id;
+                $tx->type = $validated['type'];
+                $tx->title = $validated['title'];
+                $tx->details = $validated['details'] ?? null;
+                $tx->amount = $validated['amount'];
+                $tx->status = 'Pending';
+                $tx->reference = strtoupper(substr($validated['type'], 0, 3)) . '-' . strtoupper(\Illuminate\Support\Str::random(8));
+                $tx->meta = ['created_by_admin' => $request->user()->id];
+                $tx->save();
+
+                if ($validated['status'] === 'Approved') {
+                    $this->applyApproved($tx, $lockedUser);
+                    $meta = $tx->meta ?? [];
+                    $meta['processed_at'] = now()->toDateTimeString();
+                    $meta['processed_by'] = $request->user()->id;
+                    $tx->meta = $meta;
+                    $tx->save();
+                } elseif ($validated['status'] === 'Rejected') {
+                    $tx->status = 'Rejected';
+                    $tx->meta = array_merge($tx->meta ?? [], ['processed_at' => now()->toDateTimeString(), 'processed_by' => $request->user()->id]);
+                    $tx->save();
+                }
+            });
+        } catch (\RuntimeException $e) {
+            return back()->withInput()->with('toast', $e->getMessage())->with('toast_type', 'error');
+        }
+
+        return back()->with('toast', 'Transaction saved for user.')->with('toast_type', 'success');
+    }
+
+    private function applyApproved(Transaction $transaction, User $user): void
+    {
+        $amount = (float) $transaction->amount;
+        switch ($transaction->type) {
+            case 'deposit':
+                $user->balance = (float) $user->balance + $amount;
+                $user->total_deposits = (float) $user->total_deposits + $amount;
+                $user->save();
+                $transaction->status = 'Approved';
+                break;
+            case 'withdraw':
+                if ((float) $user->balance < $amount) {
+                    throw new \RuntimeException('Insufficient user balance to approve this withdrawal.');
+                }
+                $user->balance = (float) $user->balance - $amount;
+                $user->total_withdrawals = (float) $user->total_withdrawals + $amount;
+                $user->save();
+                $transaction->status = 'Approved';
+                break;
+            case 'investment':
+                if ((float) $user->balance < $amount) {
+                    throw new \RuntimeException('Insufficient user balance to approve this investment.');
+                }
+                $user->balance = (float) $user->balance - $amount;
+                $user->save();
+                $transaction->status = 'Approved';
+                break;
+            case 'earnings':
+                $user->balance = (float) $user->balance + $amount;
+                $user->total_profit = (float) $user->total_profit + $amount;
+                $user->save();
+                $transaction->status = 'Approved';
+                break;
+            default:
+                $transaction->status = 'Approved';
+                break;
+        }
+    }
+}
