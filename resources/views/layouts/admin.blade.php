@@ -88,13 +88,14 @@
                     ],
                 ],
                 ['label' => 'Deposit and Withdrawal', 'icon' => 'card', 'url' => route('admin.requests.index', ['type' => 'deposit'])],
-                ['label' => 'Deposit Log', 'icon' => 'bookmark', 'url' => route('admin.requests.index', ['type' => 'deposit'])],
+                ['label' => 'Deposit Log', 'icon' => 'bookmark', 'url' => route('admin.requests.index', ['type' => 'deposit']), 'notification' => 'deposit'],
                 [
                     'label' => 'Direct Invest Payments',
                     'icon' => 'money',
+                    'notification' => 'investment',
                     'children' => [
                         ['label' => 'All Payments', 'url' => route('admin.requests.index', ['type' => 'investment'])],
-                        ['label' => 'Pending Payments', 'url' => route('admin.requests.index', ['type' => 'investment', 'status' => 'pending'])],
+                        ['label' => 'Pending Payments', 'url' => route('admin.requests.index', ['type' => 'investment', 'status' => 'pending']), 'notification' => 'investment'],
                         ['label' => 'Accepted Payments', 'url' => route('admin.requests.index', ['type' => 'investment', 'status' => 'approved'])],
                         ['label' => 'Rejected Payments', 'url' => route('admin.requests.index', ['type' => 'investment', 'status' => 'rejected'])],
                     ],
@@ -102,9 +103,10 @@
                 [
                     'label' => 'Manage Withdraw',
                     'icon' => 'up',
+                    'notification' => 'withdraw',
                     'children' => [
                         ['label' => 'Withdraw Method'],
-                        ['label' => 'Pending Withdraws', 'url' => route('admin.withdraw.pending')],
+                        ['label' => 'Pending Withdraws', 'url' => route('admin.withdraw.pending'), 'notification' => 'withdraw'],
                         ['label' => 'Accepted Withdraws', 'url' => route('admin.requests.index', ['type' => 'withdrawal', 'status' => 'approved'])],
                         ['label' => 'Rejected Withdraws', 'url' => route('admin.requests.index', ['type' => 'withdrawal', 'status' => 'rejected'])],
                     ],
@@ -113,7 +115,7 @@
                     'label' => 'Logs',
                     'icon' => 'logs',
                     'children' => [
-                        ['label' => 'Investment Log', 'url' => route('admin.requests.index', ['type' => 'investment'])],
+                        ['label' => 'Investment Log', 'url' => route('admin.requests.index', ['type' => 'investment']), 'notification' => 'investment'],
                         ['label' => 'User Interest Log', 'url' => route('admin.requests.index', ['type' => 'earnings'])],
                         ['label' => 'Commission Log', 'url' => route('admin.requests.index', ['type' => 'earnings'])],
                     ],
@@ -160,6 +162,15 @@
 
         return !empty($item['url']) && request()->fullUrl() === $item['url'];
     };
+    $notificationCounts = $adminNotificationCounts ?? ['deposit' => 0, 'withdraw' => 0, 'investment' => 0];
+    $notificationBell = function (string $type) use ($notificationCounts): string {
+        $count = (int) ($notificationCounts[$type] ?? 0);
+        if ($count <= 0) {
+            return '';
+        }
+
+        return '<span class="ml-auto inline-flex items-center gap-1 rounded-full bg-[#F57C3C]/15 px-1.5 py-0.5 text-[9px] font-bold text-[#F57C3C]" data-notification="'.e($type).'" data-notification-count="'.$count.'" aria-label="'.$count.' pending '.e(ucfirst($type)).' requests"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>'.$count.'</span>';
+    };
 @endphp
 <div class="min-h-screen bg-[#F4F5F7]">
     <aside class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-white/5 bg-[#101924] lg:flex">
@@ -181,6 +192,7 @@
                                 <summary class="flex cursor-pointer list-none items-center gap-3 rounded-md px-3 py-2 font-semibold border border-transparent text-white/70 transition hover:border-[#F57C3C]/50 hover:text-white">
                                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">{!! $icons[$item['icon']] !!}</svg>
                                     <span class="flex-1">{{ $item['label'] }}</span>
+                                    @if(!empty($item['notification'])) {!! $notificationBell($item['notification']) !!} @endif
                                     {!! $chevron !!}
                                 </summary>
                                 <div class="ml-5 space-y-0.5 border-l border-white/10 pl-3 pt-1">
@@ -189,6 +201,7 @@
                                             <a href="{{ $child['url'] }}" class="flex items-center gap-2 rounded-md px-2 py-1.5 text-white/65 hover:text-white">
                                                 <span class="flex-1">{{ $child['label'] }}</span>
                                                 @if(isset($child['count']))<span class="rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-bold text-white">{{ $child['count'] }}</span>@endif
+                                                @if(!empty($child['notification'])) {!! $notificationBell($child['notification']) !!} @endif
                                             </a>
                                         @else
                                             <span class="flex items-center gap-2 rounded-md px-2 py-1.5 text-white/65"><span class="flex-1">{{ $child['label'] }}</span></span>
@@ -201,6 +214,7 @@
                             <a href="{{ $item['url'] }}" class="flex items-center gap-3 rounded-md px-3 py-2 font-semibold border {{ $active ? 'border-[#F57C3C] bg-[#F57C3C]/10 text-[#F57C3C]' : 'border-transparent text-white/70 transition hover:border-[#F57C3C]/50 hover:text-white' }}">
                                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">{!! $icons[$item['icon']] !!}</svg>
                                 {{ $item['label'] }}
+                                @if(!empty($item['notification'])) {!! $notificationBell($item['notification']) !!} @endif
                             </a>
                         @else
                             <span class="flex items-center gap-3 rounded-md px-3 py-2 font-semibold text-white/70">
@@ -247,6 +261,7 @@
                                 <summary class="flex cursor-pointer list-none items-center gap-3 rounded-md px-3 py-2 font-semibold border border-transparent text-white/70 transition hover:border-[#F57C3C]/50 hover:text-white">
                                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">{!! $icons[$item['icon']] !!}</svg>
                                     <span class="flex-1">{{ $item['label'] }}</span>
+                                    @if(!empty($item['notification'])) {!! $notificationBell($item['notification']) !!} @endif
                                     {!! $chevron !!}
                                 </summary>
                                 <div class="ml-5 space-y-0.5 border-l border-white/10 pl-3 pt-1">
@@ -255,6 +270,7 @@
                                             <a href="{{ $child['url'] }}" class="flex items-center gap-2 rounded-md px-2 py-1.5 text-white/65 hover:text-white">
                                                 <span class="flex-1">{{ $child['label'] }}</span>
                                                 @if(isset($child['count']))<span class="rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-bold text-white">{{ $child['count'] }}</span>@endif
+                                                @if(!empty($child['notification'])) {!! $notificationBell($child['notification']) !!} @endif
                                             </a>
                                         @else
                                             <span class="flex items-center gap-2 rounded-md px-2 py-1.5 text-white/65"><span class="flex-1">{{ $child['label'] }}</span></span>
@@ -267,6 +283,7 @@
                             <a href="{{ $item['url'] }}" class="flex items-center gap-3 rounded-md px-3 py-2 font-semibold border {{ $active ? 'border-[#F57C3C] bg-[#F57C3C]/10 text-[#F57C3C]' : 'border-transparent text-white/70 transition hover:border-[#F57C3C]/50 hover:text-white' }}">
                                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">{!! $icons[$item['icon']] !!}</svg>
                                 {{ $item['label'] }}
+                                @if(!empty($item['notification'])) {!! $notificationBell($item['notification']) !!} @endif
                             </a>
                         @else
                             <span class="flex items-center gap-3 rounded-md px-3 py-2 font-semibold text-white/70">
