@@ -255,12 +255,6 @@
 
         <div class="hero-inner">
             <div class="hero-top">
-                <a class="hero-badge" href="/products">
-                    <span class="pill">New</span>
-                    <span class="cta">See the Top 10 Products Traded by MirexRidge Clients. <strong>Explore Now</strong></span>
-                    <span class="arrow" aria-hidden="true">›</span>
-                </a>
-
                 <h1>Lower Costs.<br>Better Returns.</h1>
 
                 <p class="hero-sub">

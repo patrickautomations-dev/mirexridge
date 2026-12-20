@@ -31,7 +31,8 @@
 <body class="bg-[#2a3042] text-slate-100 min-h-screen">
 @php
     $user = auth()->user();
-    $initial = strtoupper(substr($user->name ?? $user->username ?? 'U', 0, 1));
+    $profileUsername = $user->username ?: 'user';
+    $initial = strtoupper(substr($profileUsername, 0, 1));
     $nav = [
         ['label'=>'Dashboard','route'=>'dashboard','icon'=>'home'],
         ['label'=>'Stock Trading','route'=>'stocks','icon'=>'chart'],
@@ -158,11 +159,35 @@
                 </div>
             </div>
             <div class="flex items-center gap-3">
-                <div class="hidden text-right sm:block">
-                    <p class="text-sm font-semibold text-white">{{ $user->name ?? $user->username }}</p>
-                    <p class="text-xs text-slate-400">{{ $user->account_type ?? 'Individual' }} Account</p>
+                <div class="relative" id="user-profile-menu">
+                    <button id="user-profile-toggle" type="button" class="flex h-10 w-10 items-center justify-center rounded-full bg-[#d1111c] text-white transition hover:bg-[#b50e18]" aria-label="Open profile menu" aria-haspopup="true" aria-expanded="false">
+                        <svg data-profile-icon class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M20 21a8 8 0 0 0-16 0"></path>
+                            <circle cx="12" cy="8" r="4"></circle>
+                        </svg>
+                    </button>
+                    <div id="user-profile-dropdown" class="absolute right-0 top-full z-50 mt-3 hidden w-64 overflow-hidden rounded-xl border border-white/10 bg-[#1d3557] shadow-2xl shadow-black/30">
+                        <div class="flex items-center gap-3 border-b border-white/10 px-4 py-3">
+                            <span data-profile-initial="{{ $initial }}" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#d1111c] text-sm font-bold text-white">{{ $initial }}</span>
+                            <div class="min-w-0">
+                                <p class="truncate text-sm font-semibold text-white">{{ '@' . $profileUsername }}</p>
+                                <p class="truncate text-xs text-slate-400">{{ $user->email }}</p>
+                            </div>
+                        </div>
+                        <div class="p-2">
+                            <a href="{{ route('settings') }}" class="flex items-center rounded-lg px-3 py-2.5 text-sm text-slate-200 transition hover:bg-white/10 hover:text-white">Profile</a>
+                            <a href="{{ route('transactions') }}" class="flex items-center rounded-lg px-3 py-2.5 text-sm text-slate-200 transition hover:bg-white/10 hover:text-white">Transactions</a>
+                            <a href="{{ route('withdraw') }}" class="flex items-center rounded-lg px-3 py-2.5 text-sm text-slate-200 transition hover:bg-white/10 hover:text-white">Withdrawals</a>
+                            @if($user->is_admin)
+                                <a href="{{ route('admin.dashboard') }}" class="flex items-center rounded-lg px-3 py-2.5 text-sm text-slate-200 transition hover:bg-white/10 hover:text-white">Admin Panel</a>
+                            @endif
+                            <form method="POST" action="{{ route('logout') }}" class="mt-1 border-t border-white/10 pt-1">
+                                @csrf
+                                <button type="submit" class="flex w-full items-center rounded-lg px-3 py-2.5 text-sm text-rose-300 transition hover:bg-white/10 hover:text-rose-200">Logout</button>
+                            </form>
+                        </div>
+                    </div>
                 </div>
-                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#d1111c] text-sm font-bold text-white">{{ $initial }}</div>
             </div>
         </header>
 
@@ -222,6 +247,29 @@ window.showToast = function(message, type = 'info', title) {
             if(arrow) arrow.classList.toggle('rotate-180', !hidden);
         });
     });
+
+    const profileToggle = document.getElementById('user-profile-toggle');
+    const profileDropdown = document.getElementById('user-profile-dropdown');
+    const profileMenu = document.getElementById('user-profile-menu');
+    const closeProfileMenu = function(){
+        if(!profileDropdown) return;
+        profileDropdown.classList.add('hidden');
+        if(profileToggle) profileToggle.setAttribute('aria-expanded', 'false');
+    };
+    if(profileToggle && profileDropdown){
+        profileToggle.addEventListener('click', function(event){
+            event.stopPropagation();
+            const willShow = profileDropdown.classList.contains('hidden');
+            profileDropdown.classList.toggle('hidden', !willShow);
+            profileToggle.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+        });
+        document.addEventListener('click', function(event){
+            if(profileMenu && !profileMenu.contains(event.target)) closeProfileMenu();
+        });
+        document.addEventListener('keydown', function(event){
+            if(event.key === 'Escape') closeProfileMenu();
+        });
+    }
 
     @if(session('toast'))
     window.showToast(@json(session('toast')), @json(session('toast_type', 'success')));
