@@ -172,49 +172,7 @@
         </div>
     </div>
 
-    <!-- Account / Activity -->
-    <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
-        <div class="xl:col-span-2 rounded-xl border border-white/10 bg-[#1f2638] overflow-hidden">
-            <div class="border-b border-white/10 px-5 py-4 flex items-center justify-between">
-                <div>
-                    <h2 class="text-base font-bold text-white">Recent Activity</h2>
-                    <p class="text-xs text-slate-400">Your latest account transactions</p>
-                </div>
-                <a href="{{ route('transactions') }}" class="text-xs font-semibold text-[#ff6b7a] hover:text-white">View all</a>
-            </div>
-            <div class="overflow-x-auto">
-                <table class="min-w-full text-sm">
-                    <thead class="bg-white/5 text-left text-xs uppercase tracking-wider text-slate-400">
-                        <tr>
-                            <th class="px-5 py-3">Type</th>
-                            <th class="px-5 py-3">Details</th>
-                            <th class="px-5 py-3">Amount</th>
-                            <th class="px-5 py-3">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-white/5 text-slate-300">
-                        <tr>
-                            <td class="px-5 py-4 font-medium text-white">Deposit</td>
-                            <td class="px-5 py-4">Account funding</td>
-                            <td class="px-5 py-4 text-emerald-400">+${{ number_format((float)($user->total_deposits ?? 0), 2) }}</td>
-                            <td class="px-5 py-4"><span class="rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-400">Completed</span></td>
-                        </tr>
-                        <tr>
-                            <td class="px-5 py-4 font-medium text-white">Profit</td>
-                            <td class="px-5 py-4">Trading profit</td>
-                            <td class="px-5 py-4 text-emerald-400">+${{ number_format((float)($user->total_profit ?? 0), 2) }}</td>
-                            <td class="px-5 py-4"><span class="rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-400">Credited</span></td>
-                        </tr>
-                        <tr>
-                            <td class="px-5 py-4 font-medium text-white">Withdrawal</td>
-                            <td class="px-5 py-4">No recent withdrawals</td>
-                            <td class="px-5 py-4 text-slate-400">${{ number_format((float)($user->total_withdrawals ?? 0), 2) }}</td>
-                            <td class="px-5 py-4"><span class="rounded-full bg-slate-500/15 px-2.5 py-1 text-xs font-semibold text-slate-300">None</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+    <div class="grid grid-cols-1">
 
         <div class="rounded-xl border border-white/10 bg-[#1f2638] overflow-hidden">
             <div class="border-b border-white/10 px-5 py-4">
