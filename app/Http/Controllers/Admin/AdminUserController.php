@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class AdminUserController extends Controller
@@ -14,6 +16,8 @@ class AdminUserController extends Controller
     public function index(Request $request)
     {
         $q = trim((string) $request->query('q', ''));
+        $status = $request->query('status');
+        $status = in_array($status, ['active', 'suspended'], true) ? $status : 'all';
         $usersQuery = User::query()->latest();
         if ($q !== '') {
             $usersQuery->where(function ($query) use ($q) {
@@ -23,10 +27,14 @@ class AdminUserController extends Controller
                     ->orWhere('country', 'like', "%{$q}%");
             });
         }
+        if ($status === 'suspended') {
+            $usersQuery->whereRaw('1 = 0');
+        }
 
         return view('admin.users', [
             'users' => $usersQuery->paginate(20)->withQueryString(),
             'q' => $q,
+            'status' => $status,
         ]);
     }
 
@@ -38,6 +46,25 @@ class AdminUserController extends Controller
             'managedUser' => $user,
             'transactions' => $user->transactions,
         ]);
+    }
+
+    public function impersonate(Request $request, User $user)
+    {
+        if ($request->session()->has('impersonator_id')) {
+            return back()
+                ->with('toast', 'End your current impersonation session first.')
+                ->with('toast_type', 'error');
+        }
+
+        $adminId = $request->user()->id;
+        Auth::login($user);
+        $request->session()->forget('withdraw_confirmed_until');
+        $request->session()->regenerate();
+        $request->session()->put('impersonator_id', $adminId);
+
+        return redirect()->route('dashboard')
+            ->with('toast', 'You are now viewing the dashboard as @'.($user->username ?: $user->name).'.')
+            ->with('toast_type', 'info');
     }
 
     public function update(Request $request, User $user)
@@ -74,14 +101,14 @@ class AdminUserController extends Controller
         try {
             DB::transaction(function () use ($validated, $user, $request) {
                 $lockedUser = User::lockForUpdate()->findOrFail($user->id);
-                $tx = new Transaction();
+                $tx = new Transaction;
                 $tx->user_id = $lockedUser->id;
                 $tx->type = $validated['type'];
                 $tx->title = $validated['title'];
                 $tx->details = $validated['details'] ?? null;
                 $tx->amount = $validated['amount'];
                 $tx->status = 'Pending';
-                $tx->reference = strtoupper(substr($validated['type'], 0, 3)) . '-' . strtoupper(\Illuminate\Support\Str::random(8));
+                $tx->reference = strtoupper(substr($validated['type'], 0, 3)).'-'.strtoupper(Str::random(8));
                 $tx->meta = ['created_by_admin' => $request->user()->id];
                 $tx->save();
 

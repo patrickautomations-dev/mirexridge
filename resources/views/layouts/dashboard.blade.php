@@ -191,6 +191,19 @@
             </div>
         </header>
 
+        @if(session('impersonator_id'))
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-300/30 bg-amber-50 px-4 py-3 sm:px-6 lg:px-8" data-impersonation-banner>
+                <p class="text-xs font-semibold text-amber-800">
+                    Impersonation active: you are viewing as
+                    <span class="font-bold">{{ '@'.($user->username ?: $user->name) }}</span>.
+                </p>
+                <form method="POST" action="{{ route('admin.impersonation.leave') }}">
+                    @csrf
+                    <button type="submit" class="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-amber-700">Return to admin</button>
+                </form>
+            </div>
+        @endif
+
         <main class="px-4 py-6 sm:px-6 lg:px-8">
             @yield('content')
         </main>

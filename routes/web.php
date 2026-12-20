@@ -1,11 +1,18 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminImpersonationController;
 use App\Http\Controllers\Admin\AdminTransactionController;
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\DashboardController;
+use App\Models\Transaction;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 
 Route::get('/', function () {
     return view('welcome');
@@ -25,7 +32,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/stock-trading', fn () => view('dashboard.stock-trading'))->name('stocks');
     Route::get('/deposit', fn () => view('dashboard.deposit'))->name('deposit');
-    Route::get('/deposit/payment', function (\Illuminate\Http\Request $request) {
+    Route::get('/deposit/payment', function (Request $request) {
         $methods = [
             'btc' => ['label' => 'BTC', 'name' => 'Bitcoin (BTC)', 'network' => 'BTC', 'address' => 'bc1qf2m9x7k4m2v6t8r0p3s5w7y2u4c6e8a0b1d3f', 'icon' => 'https://capitalpath-production-purby6.laravel.cloud/images/coins/bitcoin.png'],
             'usdt-trc20' => ['label' => 'USDT', 'name' => 'USDT (TRC20)', 'network' => 'TRC20', 'address' => 'TQ9mX2k7P4s8v1b6n3c5r8t2y4u6w8z1a3b5c7d', 'icon' => 'https://capitalpath-production-purby6.laravel.cloud/images/coins/usdt.png'],
@@ -36,7 +43,7 @@ Route::middleware('auth')->group(function () {
 
         $amount = (float) $request->query('amount', 0);
         $methodKey = strtolower((string) $request->query('method', 'btc'));
-        if ($amount <= 0 || !isset($methods[$methodKey])) {
+        if ($amount <= 0 || ! isset($methods[$methodKey])) {
             return redirect()->route('deposit')->with('toast', 'Please select a valid amount and payment method.')->with('toast_type', 'error');
         }
 
@@ -48,7 +55,7 @@ Route::middleware('auth')->group(function () {
         ]);
     })->name('deposit.payment');
 
-    Route::post('/deposit', function (\Illuminate\Http\Request $request) {
+    Route::post('/deposit', function (Request $request) {
         $validated = $request->validate([
             'amount' => ['required', 'numeric', 'min:1'],
             'method' => ['required', 'string', 'max:50'],
@@ -57,21 +64,21 @@ Route::middleware('auth')->group(function () {
 
         $path = $request->file('proof')->store('deposit-proofs', 'public');
         $method = strtoupper((string) $validated['method']);
-        \App\Models\Transaction::create([
+        Transaction::create([
             'user_id' => $request->user()->id,
             'type' => 'deposit',
             'title' => 'Deposit request',
-            'details' => $method . ' deposit proof submitted',
+            'details' => $method.' deposit proof submitted',
             'amount' => $validated['amount'],
             'status' => 'Pending',
-            'reference' => 'DEP-' . strtoupper(\Illuminate\Support\Str::random(8)),
+            'reference' => 'DEP-'.strtoupper(Str::random(8)),
             'meta' => ['method' => $validated['method'], 'proof' => $path],
         ]);
 
         return redirect()->route('deposit')->with('toast', 'Deposit proof submitted successfully. Your payment is pending confirmation.')->with('toast_type', 'success');
     })->name('deposit.submit');
     Route::get('/investment/plan', fn () => view('dashboard.invest'))->name('invest');
-    Route::post('/invest', function (\Illuminate\Http\Request $request) {
+    Route::post('/invest', function (Request $request) {
         $plans = [
             'beginner' => ['name' => 'Beginner Plan', 'min' => 1000, 'max' => 2500],
             'platinum' => ['name' => 'Platinum Plan', 'min' => 3000, 'max' => 5500],
@@ -85,43 +92,46 @@ Route::middleware('auth')->group(function () {
             'funding' => ['required', 'in:balance'],
         ]);
         $plan = $plans[$validated['plan']] ?? null;
-        if (!$plan) {
+        if (! $plan) {
             return back()->with('toast', 'Selected investment plan was not found.')->with('toast_type', 'error');
         }
         $amount = (float) $validated['amount'];
         if ($amount < $plan['min'] || $amount > $plan['max']) {
-            return back()->with('toast', 'Amount must be between $' . number_format($plan['min']) . ' and $' . number_format($plan['max']) . ' for ' . $plan['name'] . '.')->with('toast_type', 'error');
+            return back()->with('toast', 'Amount must be between $'.number_format($plan['min']).' and $'.number_format($plan['max']).' for '.$plan['name'].'.')->with('toast_type', 'error');
         }
         $user = $request->user();
         if ((float) $user->balance < $amount) {
             return redirect()->route('deposit', ['plan' => $validated['plan'], 'amount' => $amount])->with('toast', 'Insufficient balance. Make a new deposit to continue this investment.')->with('toast_type', 'info');
         }
-        \App\Models\Transaction::create([
+        Transaction::create([
             'user_id' => $user->id,
             'type' => 'investment',
             'title' => $plan['name'],
             'details' => 'Investment from account balance',
             'amount' => $amount,
             'status' => 'Pending',
-            'reference' => 'INV-' . strtoupper(\Illuminate\Support\Str::random(8)),
+            'reference' => 'INV-'.strtoupper(Str::random(8)),
             'meta' => ['plan' => $validated['plan'], 'funding' => 'balance'],
         ]);
-        return back()->with('toast', 'Investment request received for ' . $plan['name'] . ' ($' . number_format($amount, 2) . ').')->with('toast_type', 'success');
+
+        return back()->with('toast', 'Investment request received for '.$plan['name'].' ($'.number_format($amount, 2).').')->with('toast_type', 'success');
     })->name('invest.store');
     Route::get('/withdraw/confirm-password', function () {
         if (session('withdraw_confirmed_until', 0) > time()) {
             return redirect()->route('withdraw');
         }
+
         return view('dashboard.withdraw-confirm');
     })->name('withdraw.confirm');
 
-    Route::post('/withdraw/confirm-password', function (\Illuminate\Http\Request $request) {
+    Route::post('/withdraw/confirm-password', function (Request $request) {
         $request->validate(['password' => ['required', 'string']]);
         $user = $request->user();
-        if (!\Illuminate\Support\Facades\Hash::check($request->input('password'), $user->password)) {
+        if (! Hash::check($request->input('password'), $user->password)) {
             return back()->withErrors(['password' => 'The password you entered is incorrect.'])->with('toast', 'Incorrect password. Please try again.')->with('toast_type', 'error');
         }
         session(['withdraw_confirmed_until' => time() + 600]);
+
         return redirect()->intended(route('withdraw'))->with('toast', 'Password confirmed. You can now make a withdrawal.')->with('toast_type', 'success');
     })->name('withdraw.confirm.store');
 
@@ -129,10 +139,11 @@ Route::middleware('auth')->group(function () {
         if (session('withdraw_confirmed_until', 0) <= time()) {
             return redirect()->route('withdraw.confirm')->with('toast', 'Please confirm your password to continue to withdrawals.')->with('toast_type', 'info');
         }
+
         return view('dashboard.withdraw');
     })->name('withdraw');
 
-    Route::post('/withdraw', function (\Illuminate\Http\Request $request) {
+    Route::post('/withdraw', function (Request $request) {
         if (session('withdraw_confirmed_until', 0) <= time()) {
             return redirect()->route('withdraw.confirm')->with('toast', 'Please confirm your password to continue.')->with('toast_type', 'error');
         }
@@ -149,27 +160,28 @@ Route::middleware('auth')->group(function () {
         session()->forget('withdraw_confirmed_until');
         $methodLabels = ['ethereum' => 'Ethereum', 'usdt' => 'USDT (TRC20)', 'bitcoin' => 'Bitcoin'];
         $label = $methodLabels[$validated['method']] ?? $validated['method'];
-        \App\Models\Transaction::create([
+        Transaction::create([
             'user_id' => $user->id,
             'type' => 'withdraw',
             'title' => 'Withdrawal request',
-            'details' => $label . ' to ' . $validated['wallet_address'],
+            'details' => $label.' to '.$validated['wallet_address'],
             'amount' => $validated['amount'],
             'status' => 'Pending',
-            'reference' => 'WDR-' . strtoupper(\Illuminate\Support\Str::random(8)),
+            'reference' => 'WDR-'.strtoupper(Str::random(8)),
             'meta' => ['method' => $validated['method'], 'wallet_address' => $validated['wallet_address']],
         ]);
-        return redirect()->route('withdraw.confirm')->with('toast', 'Withdrawal request of $' . number_format((float) $validated['amount'], 2) . ' via ' . $label . ' submitted successfully.')->with('toast_type', 'success');
+
+        return redirect()->route('withdraw.confirm')->with('toast', 'Withdrawal request of $'.number_format((float) $validated['amount'], 2).' via '.$label.' submitted successfully.')->with('toast_type', 'success');
     })->name('withdraw.store');
-    Route::get('/logs', function (\Illuminate\Http\Request $request) {
+    Route::get('/logs', function (Request $request) {
         $type = $request->query('type', 'all');
         $allowed = ['all', 'deposit', 'withdraw', 'earnings', 'investment'];
-        if (!in_array($type, $allowed, true)) {
+        if (! in_array($type, $allowed, true)) {
             $type = 'all';
         }
 
         $user = $request->user();
-        $base = \App\Models\Transaction::query()->where('user_id', $user->id);
+        $base = Transaction::query()->where('user_id', $user->id);
         $totals = [
             'deposit' => (clone $base)->where('type', 'deposit')->sum('amount'),
             'withdraw' => (clone $base)->where('type', 'withdraw')->sum('amount'),
@@ -177,7 +189,7 @@ Route::middleware('auth')->group(function () {
             'investment' => (clone $base)->where('type', 'investment')->sum('amount'),
         ];
 
-        $query = \App\Models\Transaction::query()->where('user_id', $user->id)->latest();
+        $query = Transaction::query()->where('user_id', $user->id)->latest();
         if ($type !== 'all') {
             $query->where('type', $type);
         }
@@ -201,32 +213,37 @@ Route::middleware('auth')->group(function () {
         return view('dashboard.transactions', compact('transactions', 'type', 'totals'));
     })->name('transactions');
     Route::get('/reset-password', fn () => view('dashboard.profile'))->name('settings');
-    Route::put('/profile', function (\Illuminate\Http\Request $request) {
+    Route::put('/profile', function (Request $request) {
         $user = $request->user();
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'username' => ['required', 'string', 'max:255', 'alpha_dash', 'unique:users,username,' . $user->id],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,' . $user->id],
+            'username' => ['required', 'string', 'max:255', 'alpha_dash', 'unique:users,username,'.$user->id],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,'.$user->id],
             'country' => ['nullable', 'string', 'max:255'],
         ]);
         $user->fill($validated)->save();
+
         return back()->with('toast', 'Profile updated successfully.')->with('toast_type', 'success');
     })->name('profile.update');
-    Route::put('/profile/password', function (\Illuminate\Http\Request $request) {
+    Route::put('/profile/password', function (Request $request) {
         $validated = $request->validate([
             'current_password' => ['required', 'current_password'],
-            'password' => ['required', 'confirmed', \Illuminate\Validation\Rules\Password::defaults()],
+            'password' => ['required', 'confirmed', Password::defaults()],
         ]);
         $request->user()->update(['password' => $validated['password']]);
+
         return back()->with('toast', 'Password updated successfully.')->with('toast_type', 'success');
     })->name('profile.password');
 
+    Route::post('/admin/impersonation/leave', [AdminImpersonationController::class, 'destroy'])->name('admin.impersonation.leave');
+
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', AdminDashboardController::class)->name('dashboard');
-        Route::get('/users', [\App\Http\Controllers\Admin\AdminUserController::class, 'index'])->name('users.index');
-        Route::get('/users/{user}', [\App\Http\Controllers\Admin\AdminUserController::class, 'show'])->name('users.show');
-        Route::put('/users/{user}', [\App\Http\Controllers\Admin\AdminUserController::class, 'update'])->name('users.update');
-        Route::post('/users/{user}/transactions', [\App\Http\Controllers\Admin\AdminUserController::class, 'storeTransaction'])->name('users.transactions.store');
+        Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+        Route::get('/users/{user}', [AdminUserController::class, 'show'])->name('users.show');
+        Route::post('/users/{user}/impersonate', [AdminUserController::class, 'impersonate'])->name('users.impersonate');
+        Route::put('/users/{user}', [AdminUserController::class, 'update'])->name('users.update');
+        Route::post('/users/{user}/transactions', [AdminUserController::class, 'storeTransaction'])->name('users.transactions.store');
         Route::get('/requests', [AdminTransactionController::class, 'index'])->name('requests.index');
         Route::get('/withdraw/pending', fn () => redirect()->route('admin.requests.index', ['type' => 'withdraw', 'status' => 'Pending']))->name('withdraw.pending');
         Route::get('/transactions', [AdminTransactionController::class, 'index'])->name('transactions.index');
@@ -252,7 +269,8 @@ Route::get('/{slug}', function (string $slug) {
         return view('pages.show', ['page' => $pages[$slug]]);
     }
 
-    $title = \Illuminate\Support\Str::of($slug)->replace('-', ' ')->title()->toString();
+    $title = Str::of($slug)->replace('-', ' ')->title()->toString();
+
     return view('pages.show', ['page' => [
         'title' => $title,
         'eyebrow' => 'MirexRidge',
