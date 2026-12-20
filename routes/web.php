@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminImpersonationController;
 use App\Http\Controllers\Admin\AdminTransactionController;
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Auth\AdminAuthController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\DashboardController;
@@ -24,6 +25,11 @@ Route::middleware('guest')->group(function () {
     Route::get('/register', [RegisteredUserController::class, 'create']);
     Route::get('/open-account', [RegisteredUserController::class, 'create'])->name('register');
     Route::post('/open-account', [RegisteredUserController::class, 'store'])->name('register.store');
+
+    Route::get('/admin/login', [AdminAuthController::class, 'createLogin'])->name('admin.login');
+    Route::post('/admin/login', [AdminAuthController::class, 'storeLogin'])->name('admin.login.store');
+    Route::get('/admin/register', [AdminAuthController::class, 'createRegister'])->name('admin.register');
+    Route::post('/admin/register', [AdminAuthController::class, 'storeRegister'])->name('admin.register.store');
 });
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->middleware('auth')->name('logout');

@@ -88,6 +88,7 @@
             </form>
             <div class="divider">or</div>
             <a class="open" href="{{ route('register') }}">Open an Account</a>
+            <p class="note">Administrator? Use <a href="{{ route('admin.login') }}">Admin Log In</a>.</p>
             <p class="note">For your security, never share your username or password.</p>
         </div>
     </main>

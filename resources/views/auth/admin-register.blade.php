@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Sign Up | MirexRidge</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root{--red:#d1111c;--red-dark:#b50e18;--ink:#1a1a1a;--muted:#5a5a5a;--line:#dcdcdc;--bg:#f5f5f5;}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'Source Sans 3',Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
+        a{color:var(--red);text-decoration:none}
+        .topbar{background:#fff;border-bottom:1px solid #e5e5e5;padding:14px 24px}
+        .topbar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+        .brand{display:inline-flex;align-items:center;gap:10px;color:#111;text-decoration:none}
+        .brand img{height:42px;width:auto;display:block}
+        .brand-name{font-size:30px;font-weight:800;letter-spacing:-.8px;color:#1a1a1a}
+        .top-links{display:flex;gap:18px;align-items:center;font-size:15px;font-weight:600}
+        .top-links a{color:#333}.top-links a:hover{color:var(--red)}
+        .hero{background:#fff;border-bottom:1px solid #e5e5e5;padding:44px 24px 36px}
+        .hero-inner{max-width:1100px;margin:0 auto}
+        .eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#666;margin-bottom:14px}
+        .dot{width:10px;height:10px;background:var(--red);border-radius:2px;display:inline-block}
+        h1{font-size:48px;line-height:1.08;font-weight:800;letter-spacing:-1.2px;margin-bottom:14px;color:#111}
+        .lead{font-size:20px;color:#4a4a4a;max-width:820px;line-height:1.65}
+        .main{max-width:1200px;margin:0 auto;padding:32px 24px 60px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,.9fr);gap:28px;align-items:start}
+        .panel{background:#fff;border:1px solid #e1e1e1;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+        .panel-head{padding:24px 28px;border-bottom:1px solid #e8e8e8}
+        .panel-head h2{font-size:26px;font-weight:800;color:#1a1a1a;margin-bottom:6px}
+        .panel-head p{color:#666;font-size:16px}
+        .panel-body{padding:28px}
+        .types{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:28px}
+        .type{border:1px solid #d8d8d8;border-radius:4px;padding:20px;cursor:pointer;background:#fff;transition:.15s;position:relative}
+        .type:hover{border-color:#999;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+        .type.active{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+        .type h3{font-size:20px;margin-bottom:6px;color:#111}
+        .type p{font-size:14px;color:#666;line-height:1.6}
+        .type .tag{position:absolute;top:14px;right:14px;font-size:11px;font-weight:800;color:#fff;background:var(--red);padding:3px 8px;border-radius:10px;display:none}
+        .type.active .tag{display:inline-block}
+        .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+        .field{margin-bottom:0}
+        .field.full{grid-column:1/-1}
+        label{display:block;font-size:14px;font-weight:700;color:#333;margin-bottom:8px}
+        input,select{width:100%;height:48px;border:1px solid #cfcfcf;border-radius:3px;padding:0 14px;font:inherit;font-size:16px;color:#1a1a1a;background:#fff}
+        input:focus,select:focus{outline:none;border-color:#8a8a8a;box-shadow:0 0 0 3px rgba(209,17,28,.08)}
+        .hint{font-size:13px;color:#666;margin-top:8px;line-height:1.6}
+        .actions{margin-top:28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+        .btn{display:inline-block;padding:14px 28px;border-radius:4px;font-weight:700;font-size:17px;border:0;cursor:pointer;font:inherit}
+        .btn-primary{background:var(--red);color:#fff}.btn-primary:hover{background:var(--red-dark)}
+        .btn-ghost{color:#333;font-weight:600}
+        .side{padding:28px}
+        .side h3{font-size:22px;font-weight:800;margin-bottom:14px;color:#111}
+        .side ul{list-style:none}
+        .side li{padding:12px 0;border-top:1px solid #ececec;font-size:16px;color:#444;line-height:1.6;padding-left:22px;position:relative}
+        .side li::before{content:"✓";position:absolute;left:0;top:12px;color:#1a8a4a;font-weight:800}
+        .side .box{margin-top:22px;background:#f8f8f8;border:1px solid #e8e8e8;border-radius:4px;padding:18px;font-size:14px;color:#555;line-height:1.7}
+        .footer{padding:24px;text-align:center;font-size:13px;color:#666}
+        .footer a{color:#555;margin:0 10px}
+        .errors{background:#fff5f5;border:1px solid #f2caca;color:#b50e18;padding:12px 14px;border-radius:3px;margin-bottom:18px;font-size:14px}
+        .errors ul{padding-left:18px}
+        @media(max-width:980px){.main{grid-template-columns:1fr}.types{grid-template-columns:1fr 1fr}}
+        @media(max-width:700px){.form-grid,.types{grid-template-columns:1fr}h1{font-size:36px}.top-links span{display:none}.brand-name{font-size:24px}}
+    </style>
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="{{ url('/') }}" aria-label="MirexRidge home">
+            <img src="{{ asset('images/logo.svg') }}" alt="">
+            <span class="brand-name">MirexRidge</span>
+        </a>
+        <div class="top-links">
+            <span style="color:#666;font-weight:400">Already an admin?</span>
+            <a href="{{ route('admin.login') }}">Admin Log In</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <div class="eyebrow"><span class="dot"></span> Admin Access</div>
+        <h1>Create the Admin Account</h1>
+        <p class="lead">Use this page for administrator access. In production, the first account created here becomes the MirexRidge admin.</p>
+    </div>
+</section>
+
+<main class="main">
+    <div class="panel">
+        <div class="panel-head">
+            <h2>Administrator Sign Up</h2>
+            <p>@if($adminExists) An admin account already exists. Please use admin login. @else The first admin account has not been created yet. @endif</p>
+        </div>
+        <div class="panel-body">
+            @if ($errors->any())
+                <div class="errors">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <div class="box" style="margin-bottom:22px;background:#f8f8f8;border:1px solid #e8e8e8;border-radius:4px;padding:18px;font-size:14px;color:#555;line-height:1.7">
+                @if($adminExists)
+                    <strong>Admin already exists.</strong><br>
+                    This page is only for creating the first administrator account. Please <a href="{{ route('admin.login') }}">log in as admin</a>.
+                @else
+                    <strong>First admin only.</strong><br>
+                    The first user who signs up here becomes the admin automatically, even if other users already signed up through the normal page.
+                @endif
+            </div>
+
+            <form method="POST" action="{{ route('admin.register.store') }}">
+                @csrf
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="first_name">First Name</label>
+                        <input id="first_name" name="first_name" type="text" placeholder="First name" value="{{ old('first_name') }}" required>
+                    </div>
+                    <div class="field">
+                        <label for="last_name">Last Name</label>
+                        <input id="last_name" name="last_name" type="text" placeholder="Last name" value="{{ old('last_name') }}" required>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <input id="email" name="email" type="email" placeholder="name@example.com" value="{{ old('email') }}" required>
+                    </div>
+                    <div class="field">
+                        <label for="country">Country / Region</label>
+                        <select id="country" name="country">
+                            <option value="">Select country/region</option>
+                            @foreach (['United States','United Kingdom','Canada','Australia','Germany','United Arab Emirates','Nigeria','Other'] as $country)
+                                <option value="{{ $country }}" {{ old('country') === $country ? 'selected' : '' }}>{{ $country }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="account_type">Account Type</label>
+                        <input id="account_type" name="account_type_display" type="text" value="Administrator" readonly>
+                    </div>
+                    <div class="field">
+                        <label for="username">Preferred Username</label>
+                        <input id="username" name="username" type="text" placeholder="Choose a username" value="{{ old('username') }}" required>
+                    </div>
+                    <div class="field full">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" placeholder="Create a password" required>
+                        <div class="hint">Use at least 8 characters.</div>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit" @if($adminExists) disabled style="opacity:.55;cursor:not-allowed" @endif>Create Admin Account</button>
+                    <a class="btn-ghost" href="{{ route('admin.login') }}">Already an admin? Log In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <aside class="panel side">
+        <h3>Admin Access</h3>
+        <ul>
+            <li>Manage users and account balances.</li>
+            <li>Review deposit, withdrawal, and investment requests.</li>
+            <li>Access the admin dashboard and request logs.</li>
+            <li>Use the normal sign-in page for regular user accounts.</li>
+        </ul>
+        <div class="box">
+            <strong>Important</strong><br>
+            This page is reserved for the first administrator signup. Normal users should use <a href="{{ route('register') }}">Open an Account</a>.
+        </div>
+    </aside>
+</main>
+
+<footer class="footer">
+    <a href="{{ route('page.show','about') }}">About</a>
+    <a href="{{ route('page.show','support') }}">Support</a>
+    <a href="{{ route('page.show','pricing') }}">Pricing</a>
+    <span>&copy; {{ date('Y') }} MirexRidge</span>
+</footer>
+</body>
+</html>
