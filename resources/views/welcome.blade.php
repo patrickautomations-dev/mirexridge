@@ -124,8 +124,9 @@
         .awards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:stretch}
         .award{background:#fbfbfb;border:1px solid #e7e7e7;border-radius:10px;padding:28px 22px;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.03);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
         .award:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.06);border-color:#eadada}
-        .award-logo{min-height:52px;display:flex;align-items:center;margin-bottom:22px}
+        .award-logo{min-height:126px;display:flex;align-items:center;margin-bottom:22px}
         .award img{max-height:42px;max-width:170px;width:auto;height:auto;display:block}
+        .award img.award-badge{max-height:126px;max-width:132px}
         .award img[alt="Kiplinger"]{filter:brightness(0) saturate(100%)}
         .award-kicker{display:inline-block;margin-bottom:10px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--red)}
         .award h3{font-size:22px;line-height:1.3;font-weight:800;margin-bottom:8px;color:#161616}
@@ -373,19 +374,19 @@
             </div>
             <div class="awards-grid">
                 <div class="award">
-                    <div class="award-logo"><img src="https://www.interactivebrokers.com/images/web/logo-awards-section-broker-chooser.svg?v1" alt="BrokerChooser"></div>
-                    <span class="award-kicker">BrokerChooser</span>
+                    <div class="award-logo"><img class="award-badge" src="{{ asset('images/advanced trader.svg') }}" alt="NerdWallet Best Online Broker Advanced Traders 2026" loading="lazy"></div>
+                    <span class="award-kicker">NerdWallet</span>
                     <h3>Best Online Broker</h3>
                     <p>Best Broker for Margin Trading</p>
                 </div>
                 <div class="award">
-                    <div class="award-logo"><img src="https://www.interactivebrokers.com/images/web/logo-awards-section-stockbrokers.svg" alt="StockBrokers.com"></div>
+                    <div class="award-logo"><img class="award-badge" src="{{ asset('images/professional trader.svg') }}" alt="StockBrokers.com Professional Trading 2026" loading="lazy"></div>
                     <span class="award-kicker">StockBrokers.com</span>
                     <h3>#1 Professional Trading</h3>
                     <p>#1 International Trading</p>
                 </div>
                 <div class="award">
-                    <div class="award-logo"><img src="https://www.interactivebrokers.com/images/web/logo-awards-section-investopedia.svg" alt="Investopedia"></div>
+                    <div class="award-logo"><img class="award-badge" src="{{ asset('images/best advanced trader.png') }}" alt="Investopedia Best Broker Awards Best for Advanced Traders" loading="lazy"></div>
                     <span class="award-kicker">Investopedia</span>
                     <h3>Best for Advanced Traders</h3>
                     <p>Best for International Trading</p>
