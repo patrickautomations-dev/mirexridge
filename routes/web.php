@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminEmailController;
 use App\Http\Controllers\Admin\AdminImpersonationController;
 use App\Http\Controllers\Admin\AdminTransactionController;
 use App\Http\Controllers\Admin\AdminUserController;
@@ -247,6 +248,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/', AdminDashboardController::class)->name('dashboard');
         Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
         Route::get('/users/{user}', [AdminUserController::class, 'show'])->name('users.show');
+        Route::get('/users/{user}/email', [AdminEmailController::class, 'createUser'])->name('users.email.create');
+        Route::post('/users/{user}/email', [AdminEmailController::class, 'sendToUser'])->name('users.email.send');
+        Route::get('/emails/compose', [AdminEmailController::class, 'createGeneral'])->name('emails.compose');
+        Route::post('/emails/send-all', [AdminEmailController::class, 'sendToAll'])->name('emails.send-all');
         Route::post('/users/{user}/impersonate', [AdminUserController::class, 'impersonate'])->name('users.impersonate');
         Route::patch('/users/{user}/status', [AdminUserController::class, 'toggleStatus'])->name('users.status');
         Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');

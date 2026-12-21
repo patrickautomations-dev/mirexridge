@@ -30,7 +30,7 @@
         </div>
     </div>
     <div class="flex flex-wrap items-center gap-2">
-        <a href="mailto:{{ $managedUser->email }}" class="inline-flex items-center gap-2 rounded-lg border border-[#F57C3C] bg-white px-3 py-2 text-xs font-bold text-[#F57C3C] transition hover:bg-[#F57C3C] hover:text-white">
+        <a href="{{ route('admin.users.email.create', $managedUser) }}" class="inline-flex items-center gap-2 rounded-lg border border-[#F57C3C] bg-white px-3 py-2 text-xs font-bold text-[#F57C3C] transition hover:bg-[#F57C3C] hover:text-white">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
             Send Email
         </a>

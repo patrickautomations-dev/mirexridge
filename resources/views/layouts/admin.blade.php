@@ -136,7 +136,7 @@
                     'label' => 'System Settings',
                     'icon' => 'settings',
                     'children' => [
-                        ['label' => 'Email Manager'],
+                        ['label' => 'Email Manager', 'url' => route('admin.emails.compose')],
                         ['label' => 'General Settings'],
                         ['label' => 'Manage Language'],
                         ['label' => 'Manage Theme'],

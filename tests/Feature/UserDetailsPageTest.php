@@ -34,7 +34,7 @@ class UserDetailsPageTest extends TestCase
         $response->assertOk()
             ->assertSee('Detail User')
             ->assertSee('Zebra Trader')
-            ->assertSee('mailto:zebra@example.com', false)
+            ->assertSee(route('admin.users.email.create', $managedUser), false)
             ->assertSee('@zebra_trader')
             ->assertSee('data-user-tabs', false)
             ->assertSee('data-user-tab="overview"', false)
