@@ -103,6 +103,7 @@
         <div>&copy; {{ date('Y') }} MirexRidge</div>
     </footer>
 </div>
+@include('smartsupp')
 </body>
 </html>
 

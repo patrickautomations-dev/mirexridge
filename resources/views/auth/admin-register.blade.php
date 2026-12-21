@@ -192,5 +192,6 @@
     <a href="{{ route('page.show','pricing') }}">Pricing</a>
     <span>&copy; {{ date('Y') }} MirexRidge</span>
 </footer>
+@include('smartsupp')
 </body>
 </html>

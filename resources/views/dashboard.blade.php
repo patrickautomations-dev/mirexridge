@@ -53,6 +53,57 @@
         @endforeach
     </div>
 
+    <section class="rounded-xl border border-white/10 bg-[#1f2638] overflow-hidden" aria-labelledby="portfolio-performance-heading">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
+            <div>
+                <h2 id="portfolio-performance-heading" class="text-base font-bold text-white">Portfolio Performance</h2>
+                <p class="text-xs text-slate-400">Cumulative portfolio value from approved account activity</p>
+            </div>
+            <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-400">All time</span>
+        </div>
+        <div class="p-5">
+            <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">Current value</p>
+                    <p class="mt-2 text-3xl font-extrabold text-white">${{ number_format((float) $performanceChart['end'], 2) }}</p>
+                </div>
+                <div class="flex items-center gap-2 rounded-lg px-3 py-2 {{ $performanceChart['isPositive'] ? 'bg-emerald-500/15 text-emerald-400' : 'bg-red-500/15 text-red-400' }}">
+                    <svg class="h-4 w-4 {{ $performanceChart['isPositive'] ? '' : 'rotate-180' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+                    <span class="text-sm font-bold">{{ $performanceChart['isPositive'] ? '+' : '-' }}${{ number_format(abs((float) $performanceChart['change']), 2) }}</span>
+                    <span class="text-xs font-semibold opacity-80">{{ $performanceChart['changePercent'] >= 0 ? '+' : '' }}{{ number_format((float) $performanceChart['changePercent'], 1) }}%</span>
+                </div>
+            </div>
+            <div class="relative h-[280px] w-full" data-portfolio-chart-wrap>
+                <svg id="portfolio-performance-chart" class="h-full w-full" viewBox="0 0 800 260" preserveAspectRatio="none" role="img" aria-label="Portfolio value over time">
+                    <defs>
+                        <linearGradient id="portfolio-performance-fill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="{{ $performanceChart['gradientTopColor'] }}"></stop>
+                            <stop offset="100%" stop-color="rgba(31,38,56,0)"></stop>
+                        </linearGradient>
+                    </defs>
+                    @foreach($performanceChart['gridLines'] as $gridLine)
+                        <line x1="52" y1="{{ $gridLine['y'] }}" x2="782" y2="{{ $gridLine['y'] }}" stroke="rgba(148,163,184,.14)" stroke-width="1"></line>
+                        <text x="6" y="{{ $gridLine['y'] + 4 }}" fill="#64748b" font-size="11">{{ $gridLine['label'] }}</text>
+                    @endforeach
+                    <path class="portfolio-wave-area" d="{{ $performanceChart['areaPath'] }}" fill="url(#portfolio-performance-fill)"></path>
+                    <path class="portfolio-wave-line" d="{{ $performanceChart['linePath'] }}" pathLength="1" fill="none" stroke="{{ $performanceChart['strokeColor'] }}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+                    @foreach($performanceChart['points'] as $point)
+                        <circle class="portfolio-wave-point cursor-pointer" cx="{{ $point['x'] }}" cy="{{ $point['y'] }}" r="5" fill="#1f2638" stroke="{{ $performanceChart['strokeColor'] }}" stroke-width="2" vector-effect="non-scaling-stroke" data-date="{{ $point['date'] }}" data-value="{{ $point['label'] }}">
+                            <title>{{ $point['date'] }}: {{ $point['label'] }}</title>
+                        </circle>
+                    @endforeach
+                    @foreach($performanceChart['xLabels'] as $xLabel)
+                        <text x="{{ $xLabel['x'] }}" y="{{ $xLabel['y'] }}" text-anchor="{{ $xLabel['anchor'] }}" fill="#64748b" font-size="11">{{ $xLabel['label'] }}</text>
+                    @endforeach
+                </svg>
+                <div id="portfolio-performance-tooltip" class="pointer-events-none absolute hidden -translate-x-1/2 -translate-y-[130%] rounded-lg border border-white/10 bg-[#111827] px-3 py-2 text-xs text-white shadow-lg"></div>
+            </div>
+            @if(! $performanceChart['hasActivity'])
+                <p class="mt-3 rounded-lg border border-dashed border-white/20 px-4 py-4 text-center text-xs text-slate-400">No approved account activity yet. Your portfolio value will appear here once activity is recorded.</p>
+            @endif
+        </div>
+    </section>
+
     <!-- Charts Row -->
     <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div class="xl:col-span-2 rounded-xl border border-white/10 bg-[#1f2638] overflow-hidden flex flex-col">
@@ -208,4 +259,31 @@
         </div>
     </div>
 </div>
+<script>
+(function () {
+    const chart = document.getElementById('portfolio-performance-chart');
+    const tooltip = document.getElementById('portfolio-performance-tooltip');
+    const wrapper = document.querySelector('[data-portfolio-chart-wrap]');
+
+    if (!chart || !tooltip || !wrapper) {
+        return;
+    }
+
+    chart.querySelectorAll('.portfolio-wave-point').forEach(function (point) {
+        point.addEventListener('mouseenter', function () {
+            const pointRect = point.getBoundingClientRect();
+            const wrapperRect = wrapper.getBoundingClientRect();
+
+            tooltip.textContent = point.dataset.date + ' · ' + point.dataset.value;
+            tooltip.style.left = (pointRect.left - wrapperRect.left + pointRect.width / 2) + 'px';
+            tooltip.style.top = (pointRect.top - wrapperRect.top) + 'px';
+            tooltip.classList.remove('hidden');
+        });
+
+        point.addEventListener('mouseleave', function () {
+            tooltip.classList.add('hidden');
+        });
+    });
+})();
+</script>
 @endsection

@@ -14,6 +14,10 @@
         body{font-family:'Source Sans 3',Arial,Helvetica,sans-serif}
         .tv-wrap{min-height:420px}
         .tv-wrap-sm{min-height:320px}
+        .portfolio-wave-area{animation:portfolioWaveFade .9s ease-out both}
+        .portfolio-wave-line{stroke-dasharray:1;stroke-dashoffset:1;animation:portfolioWaveDraw 1.3s ease-out forwards}
+        @keyframes portfolioWaveDraw{to{stroke-dashoffset:0}}
+        @keyframes portfolioWaveFade{from{opacity:0}to{opacity:1}}
         #toast-root{position:fixed;top:1rem;right:1rem;z-index:80;display:flex;flex-direction:column;gap:.75rem;pointer-events:none;width:min(24rem,calc(100vw - 2rem))}
         .toast{pointer-events:auto;display:flex;align-items:flex-start;gap:.75rem;border:1px solid rgba(255,255,255,.12);border-radius:.9rem;padding:.9rem 1rem;background:#1f2638;color:#f8fafc;box-shadow:0 18px 40px rgba(0,0,0,.35);backdrop-filter:blur(8px);opacity:0;transform:translateY(-16px) scale(.96);transition:opacity .35s ease,transform .35s cubic-bezier(.22,1,.36,1),max-height .35s ease,margin .35s ease;max-height:200px;overflow:hidden}
         .toast.toast-show{opacity:1;transform:translateY(0) scale(1)}
@@ -295,5 +299,6 @@ window.showToast = function(message, type = 'info', title) {
     @endif
 })();
 </script>
+@include('smartsupp')
 </body>
 </html>

@@ -81,5 +81,6 @@
         </div>
     </div>
 </footer>
+@include('smartsupp')
 </body>
 </html>

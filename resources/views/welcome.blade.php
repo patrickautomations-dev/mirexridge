@@ -620,6 +620,7 @@
         document.addEventListener('keydown', function(event){ if(event.key === 'Escape') hide(); });
     })();
     </script>
+    @include('smartsupp')
 </body>
 </html>
 
