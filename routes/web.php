@@ -248,6 +248,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
         Route::get('/users/{user}', [AdminUserController::class, 'show'])->name('users.show');
         Route::post('/users/{user}/impersonate', [AdminUserController::class, 'impersonate'])->name('users.impersonate');
+        Route::patch('/users/{user}/status', [AdminUserController::class, 'toggleStatus'])->name('users.status');
+        Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
         Route::put('/users/{user}', [AdminUserController::class, 'update'])->name('users.update');
         Route::post('/users/{user}/transactions', [AdminUserController::class, 'storeTransaction'])->name('users.transactions.store');
         Route::get('/requests', [AdminTransactionController::class, 'index'])->name('requests.index');

@@ -47,6 +47,8 @@ class UserDetailsPageTest extends TestCase
             ->assertSee('50.00$')
             ->assertSee('Manage User')
             ->assertSee('Manage funds')
+            ->assertSee('Deactivate Account')
+            ->assertSee('Delete Account')
             ->assertSee('Save profile details')
             ->assertSee('Recent Transactions');
     }

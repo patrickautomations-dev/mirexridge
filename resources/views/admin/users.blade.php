@@ -58,8 +58,14 @@
                         <td class="px-5 py-3 text-slate-700">{{ $u->name }}</td>
                         <td class="px-5 py-3 text-slate-600">&mdash;</td>
                         <td class="px-5 py-3 text-slate-600">{{ $u->email }}</td>
-                        <td class="px-5 py-3 text-slate-600">@if($u->country){{ $u->country }}@else&mdash;@endif</td>
-                        <td class="px-5 py-3"><span class="rounded-full px-2.5 py-1 text-[11px] font-bold bg-[#47C363]/15 text-[#2E8B45]">Active</span></td>
+                    <td class="px-5 py-3 text-slate-600">@if($u->country){{ $u->country }}@else&mdash;@endif</td>
+                    <td class="px-5 py-3">
+                        @if($u->is_active)
+                            <span class="rounded-full bg-[#47C363]/15 px-2.5 py-1 text-[11px] font-bold text-[#2E8B45]">Active</span>
+                        @else
+                            <span class="rounded-full bg-red-50 px-2.5 py-1 text-[11px] font-bold text-red-700">Deactivated</span>
+                        @endif
+                    </td>
                         <td class="px-5 py-3">
                             <a href="{{ route('admin.users.show', $u) }}" class="inline-flex items-center gap-1.5 rounded-md border border-[#F57C3C] px-3 py-1.5 text-[11px] font-bold text-[#F57C3C] transition hover:bg-[#F57C3C]/10">
                                 <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"></path><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg>

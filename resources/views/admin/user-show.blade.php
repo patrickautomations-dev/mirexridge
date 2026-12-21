@@ -44,7 +44,11 @@
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
                 <h2 class="text-base font-bold text-[#121416]">{{ $managedUser->name }}</h2>
-                <span class="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase bg-green-50 text-green-700">Active</span>
+                @if($managedUser->is_active)
+                    <span class="rounded-full bg-green-50 px-2 py-0.5 text-[10px] font-bold uppercase text-green-700">Active</span>
+                @else
+                    <span class="rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-bold uppercase text-red-700">Deactivated</span>
+                @endif
                 @if($managedUser->is_admin)
                     <span class="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase bg-[#F57C3C]/10 text-[#F57C3C]">Admin</span>
                 @endif
@@ -69,13 +73,27 @@
             <p class="mt-1 text-xs text-slate-500">Admin actions for this account.</p>
         </div>
         <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1">
-            @if($managedUser->id !== auth()->id())
+            @if($managedUser->id !== auth()->id() && $managedUser->is_active)
                 <form method="POST" action="{{ route('admin.users.impersonate', $managedUser) }}">
                     @csrf
                     <button type="submit" class="flex w-full items-center gap-2 border border-[#2196F3] px-3 py-2 text-left text-xs font-bold text-[#2196F3] transition hover:bg-[#2196F3] hover:text-white">
                         <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                         Login As User
                     </button>
+                </form>
+            @endif
+            @if($managedUser->id !== auth()->id())
+                <form method="POST" action="{{ route('admin.users.status', $managedUser) }}">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="flex w-full items-center gap-2 border {{ $managedUser->is_active ? 'border-amber-500 text-amber-700 hover:bg-amber-500' : 'border-emerald-500 text-emerald-700 hover:bg-emerald-500' }} px-3 py-2 text-left text-xs font-bold transition hover:text-white">
+                        {{ $managedUser->is_active ? 'Deactivate Account' : 'Activate Account' }}
+                    </button>
+                </form>
+                <form method="POST" action="{{ route('admin.users.destroy', $managedUser) }}" onsubmit="return confirm('Delete this account permanently? This cannot be undone.');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="flex w-full items-center gap-2 border border-red-600 px-3 py-2 text-left text-xs font-bold text-red-600 transition hover:bg-red-600 hover:text-white">Delete Account</button>
                 </form>
             @endif
             <button type="button" data-user-tab-link="settings" class="flex w-full items-center gap-2 border border-[#2196F3] px-3 py-2 text-left text-xs font-bold text-[#2196F3] transition hover:bg-[#2196F3] hover:text-white">Edit Profile</button>

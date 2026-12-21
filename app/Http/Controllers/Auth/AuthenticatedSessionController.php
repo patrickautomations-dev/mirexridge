@@ -26,6 +26,17 @@ class AuthenticatedSessionController extends Controller
 
         if (Auth::attempt([$field => $login, 'password' => $request->input('password')], $remember)) {
             $request->session()->regenerate();
+
+            if (! $request->user()->is_active) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()->withErrors([
+                    'username' => 'Your account has been deactivated. Please contact support.',
+                ])->onlyInput('username');
+            }
+
             return redirect()->intended(route('dashboard'));
         }
 

@@ -21,6 +21,7 @@ class AdminAuthenticationTest extends TestCase
             'first_name' => 'First',
             'last_name' => 'Admin',
             'email' => 'first-admin@example.com',
+            'phone' => '+2348000000001',
             'country' => 'Nigeria',
             'username' => 'first_admin',
             'password' => 'adminpass123',
@@ -46,6 +47,7 @@ class AdminAuthenticationTest extends TestCase
             'first_name' => 'Second',
             'last_name' => 'Admin',
             'email' => 'second-admin@example.com',
+            'phone' => '+2348000000002',
             'username' => 'second_admin',
             'password' => 'adminpass123',
         ])->assertSessionHasErrors('email');
@@ -86,6 +88,7 @@ class AdminAuthenticationTest extends TestCase
             'first_name' => 'Normal',
             'last_name' => 'User',
             'email' => 'normal-signup@example.com',
+            'phone' => '+2348000000003',
             'country' => 'Nigeria',
             'account_type' => 'Individual',
             'username' => 'normal_signup',

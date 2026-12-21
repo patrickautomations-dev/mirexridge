@@ -27,8 +27,10 @@ class AdminUserController extends Controller
                     ->orWhere('country', 'like', "%{$q}%");
             });
         }
-        if ($status === 'suspended') {
-            $usersQuery->whereRaw('1 = 0');
+        if ($status === 'active') {
+            $usersQuery->where('is_active', true);
+        } elseif ($status === 'suspended') {
+            $usersQuery->where('is_active', false);
         }
 
         return view('admin.users', [
@@ -53,6 +55,12 @@ class AdminUserController extends Controller
         if ($request->session()->has('impersonator_id')) {
             return back()
                 ->with('toast', 'End your current impersonation session first.')
+                ->with('toast_type', 'error');
+        }
+
+        if (! $user->is_active) {
+            return back()
+                ->with('toast', 'This account is deactivated and cannot be impersonated.')
                 ->with('toast_type', 'error');
         }
 
@@ -83,9 +91,52 @@ class AdminUserController extends Controller
         ]);
 
         $validated['is_admin'] = $request->boolean('is_admin');
+
+        if ($user->is_admin && ! $validated['is_admin'] && ! User::query()->where('is_admin', true)->whereKeyNot($user->id)->exists()) {
+            return back()->with('toast', 'At least one admin account must remain.')->with('toast_type', 'error');
+        }
+
+        if ($request->user()->is($user) && ! $validated['is_admin']) {
+            return back()->with('toast', 'You cannot remove your own admin access.')->with('toast_type', 'error');
+        }
+
         $user->fill($validated)->save();
 
         return back()->with('toast', 'User account updated successfully.')->with('toast_type', 'success');
+    }
+
+    public function toggleStatus(Request $request, User $user)
+    {
+        if ($request->user()->is($user)) {
+            return back()->with('toast', 'You cannot deactivate your own account.')->with('toast_type', 'error');
+        }
+
+        $targetActive = ! $user->is_active;
+
+        if (! $targetActive && $user->is_admin && ! User::query()->where('is_admin', true)->where('is_active', true)->whereKeyNot($user->id)->exists()) {
+            return back()->with('toast', 'At least one active admin account must remain.')->with('toast_type', 'error');
+        }
+
+        $user->forceFill(['is_active' => $targetActive])->save();
+
+        $message = $targetActive ? 'User account activated successfully.' : 'User account deactivated successfully.';
+
+        return back()->with('toast', $message)->with('toast_type', 'success');
+    }
+
+    public function destroy(Request $request, User $user)
+    {
+        if ($request->user()->is($user)) {
+            return back()->with('toast', 'You cannot delete your own account.')->with('toast_type', 'error');
+        }
+
+        if ($user->is_admin && ! User::query()->where('is_admin', true)->whereKeyNot($user->id)->exists()) {
+            return back()->with('toast', 'At least one admin account must remain.')->with('toast_type', 'error');
+        }
+
+        $user->delete();
+
+        return redirect()->route('admin.users.index')->with('toast', 'User account deleted successfully.')->with('toast_type', 'success');
     }
 
     public function storeTransaction(Request $request, User $user)

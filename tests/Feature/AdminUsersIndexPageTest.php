@@ -61,19 +61,25 @@ class AdminUsersIndexPageTest extends TestCase
             ->assertDontSee('@users_admin');
     }
 
-    public function test_deactivated_filter_shows_no_users_when_none_are_deactivated(): void
+    public function test_deactivated_filter_shows_only_deactivated_users(): void
     {
         $admin = User::factory()->create([
             'username' => 'users_admin',
             'is_admin' => true,
+            'is_active' => true,
         ]);
         User::factory()->create([
             'username' => 'listed_user',
+            'is_active' => true,
+        ]);
+        User::factory()->create([
+            'username' => 'blocked_user',
+            'is_active' => false,
         ]);
 
         $this->actingAs($admin)->get(route('admin.users.index', ['status' => 'suspended']))
             ->assertOk()
-            ->assertSee('No users found.')
+            ->assertSee('@blocked_user')
             ->assertDontSee('@listed_user');
     }
 }

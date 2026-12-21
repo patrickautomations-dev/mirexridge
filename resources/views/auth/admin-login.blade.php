@@ -20,13 +20,13 @@
         .brand img{height:46px;width:auto;display:block}
         .brand-name{font-size:32px;font-weight:800;letter-spacing:-.8px;color:#1a1a1a}
         .main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px 40px}
-        .card{width:100%;max-width:480px;background:#fff;border:1px solid #e1e1e1;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:36px 36px 28px}
+        .card{width:100%;max-width:480px;background:#fff;border:1px solid #e1e1e1;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.05);padding:36px 32px 28px}
         h1{font-size:34px;line-height:1.1;font-weight:800;text-align:center;margin-bottom:8px;color:#1a1a1a}
         .sub{font-size:16px;color:#666;text-align:center;margin-bottom:28px;line-height:1.5}
         .field{margin-bottom:18px}
         label{display:block;font-size:14px;font-weight:700;color:#333;margin-bottom:8px}
         input[type=text],input[type=password]{width:100%;height:48px;border:1px solid #cfcfcf;border-radius:3px;padding:0 14px;font:inherit;font-size:16px;color:#1a1a1a;background:#fff}
-        input:focus{outline:none;border-color:#8a8a8a;box-shadow:0 0 0 3px rgba(209,17,28,.08)}
+        input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(209,17,28,.10)}
         .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-2px 0 22px;flex-wrap:wrap}
         .check{display:flex;align-items:center;gap:8px;font-size:14px;color:#444}
         .check input{width:16px;height:16px}
@@ -44,7 +44,7 @@
         .footer a{color:#555}
         .errors{background:#fff5f5;border:1px solid #f2caca;color:#b50e18;padding:12px 14px;border-radius:3px;margin-bottom:18px;font-size:14px}
         .errors ul{padding-left:18px}
-        @media(max-width:520px){.card{padding:28px 20px}.brand-name{font-size:28px}h1{font-size:30px}}
+        @media(max-width:520px){.top{padding:20px 14px 8px}.main{padding:12px 10px 28px}.card{padding:24px 16px 20px;border-radius:8px}.brand-name{font-size:28px}h1{font-size:30px}}
     </style>
 </head>
 <body>
