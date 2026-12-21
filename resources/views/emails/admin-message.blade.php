@@ -75,7 +75,7 @@
                                         <p style="margin:0 0 4px; font-weight:700; color:#1a1a1a;">{{ $signatureName }}</p>
                                         @if($signatureTitle)<p style="margin:0 0 4px; color:#666666;">{{ $signatureTitle }}</p>@endif
                                         @if($signatureEmail)<p style="margin:0; color:#666666;"><a href="mailto:{{ $signatureEmail }}" style="color:#d1111c; text-decoration:underline;">{{ $signatureEmail }}</a></p>@endif
-                                        <p style="margin:8px 0 0; color:#888888;">{{ $appName }}</p>
+                                        <p style="margin:12px 0 0;"><img src="{{ url('images/logo.svg') }}" alt="{{ $appName }} logo" width="96" style="display:block; width:96px; height:auto; border:0;"></p>
                                     </td>
                                 </tr>
                             </table>

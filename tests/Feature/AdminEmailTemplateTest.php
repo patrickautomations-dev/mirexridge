@@ -30,6 +30,8 @@ class AdminEmailTemplateTest extends TestCase
         $this->assertStringContainsString('Grace Morgan', $html);
         $this->assertStringContainsString('Client Support Lead', $html);
         $this->assertStringContainsString('mailto:grace@example.com', $html);
+        $this->assertStringContainsString('alt="MirexRidge logo"', $html);
+        $this->assertSame(2, substr_count($html, 'images/logo.svg'));
         $this->assertStringContainsString('Review account', $html);
         $this->assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', $html);
         $this->assertStringNotContainsString('<script>', $html);
