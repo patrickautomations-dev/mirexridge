@@ -27,6 +27,7 @@ class UserProfileMenuTest extends TestCase
             ->assertSee('aria-label="Open profile menu"', false)
             ->assertSee('data-profile-icon', false)
             ->assertSee('data-profile-initial="Z"', false)
+            ->assertSee('numeric-font', false)
             ->assertSee('@zebra_trader')
             ->assertSee('alice@example.com');
     }

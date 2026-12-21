@@ -8,10 +8,11 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body{font-family:'Source Sans 3',Arial,Helvetica,sans-serif}
+        .numeric-font{font-family:'Space Grotesk','Source Sans 3',Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
         .tv-wrap{min-height:420px}
         .tv-wrap-sm{min-height:320px}
         .portfolio-wave-area{animation:portfolioWaveFade .9s ease-out both}
@@ -84,7 +85,7 @@
             </div>
             <div class="mt-4 border-t border-white/10 pt-4">
                 <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Account balance</p>
-                <p class="mt-1 text-2xl font-bold text-white">${{ number_format((float)($user->balance ?? 0), 2) }}</p>
+                <p class="numeric-font mt-1 text-2xl font-bold text-white">${{ number_format((float)($user->balance ?? 0), 2) }}</p>
                 <div class="mt-3 grid grid-cols-2 gap-2">
                     <a href="{{ route('deposit') }}" class="rounded-lg bg-[#d1111c] px-3 py-2.5 text-center text-xs font-bold text-white transition hover:bg-[#b50e18]">Deposit</a>
                     <a href="{{ route('invest') }}" class="rounded-lg bg-[#315cf0] px-3 py-2.5 text-center text-xs font-bold text-white transition hover:bg-[#2549c4]">Invest</a>
@@ -130,7 +131,7 @@
             </div>
             <div class="mt-4 border-t border-white/10 pt-4">
                 <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Account balance</p>
-                <p class="mt-1 text-2xl font-bold text-white">${{ number_format((float)($user->balance ?? 0), 2) }}</p>
+                <p class="numeric-font mt-1 text-2xl font-bold text-white">${{ number_format((float)($user->balance ?? 0), 2) }}</p>
             </div>
         </div>
         <nav class="mt-5 flex-1 space-y-1 overflow-y-auto px-4 pb-6 text-sm">

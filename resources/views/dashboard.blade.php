@@ -28,29 +28,70 @@
     </div>
 
     <!-- Stat Cards -->
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        @foreach($stats as $stat)
-            <div class="rounded-xl border border-white/10 bg-[#232a3d] p-5 shadow-lg">
-                <div class="flex items-start justify-between">
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">{{ $stat['label'] }}</p>
-                        <p class="mt-3 text-3xl font-extrabold text-white">${{ number_format((float)$stat['value'], 2) }}</p>
-                        <p class="mt-2 text-xs text-emerald-400">Live account overview</p>
-                    </div>
-                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br {{ $stat['color'] }} text-white shadow">
-                        @if($stat['icon'] === 'wallet')
-                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M16 12h4"/></svg>
-                        @elseif($stat['icon'] === 'profit')
-                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg>
-                        @elseif($stat['icon'] === 'deposit')
-                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
-                        @else
-                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M7 13l5-5 5 5"/><path d="M5 3h14"/></svg>
-                        @endif
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,2fr)]">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:order-2">
+            @foreach($stats as $stat)
+                <div class="rounded-xl border border-white/10 bg-[#232a3d] p-5 shadow-lg">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">{{ $stat['label'] }}</p>
+                            <p class="numeric-font mt-3 text-3xl font-extrabold text-white">${{ number_format((float) $stat['value'], 2) }}</p>
+                            <p class="mt-2 text-xs text-emerald-400">Live account overview</p>
+                        </div>
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br {{ $stat['color'] }} text-white shadow">
+                            @if($stat['icon'] === 'wallet')
+                                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M16 12h4"/></svg>
+                            @elseif($stat['icon'] === 'profit')
+                                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg>
+                            @elseif($stat['icon'] === 'deposit')
+                                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+                            @else
+                                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M7 13l5-5 5 5"/><path d="M5 3h14"/></svg>
+                            @endif
+                        </div>
                     </div>
                 </div>
+            @endforeach
+        </div>
+
+        <div class="space-y-4 xl:order-1">
+            <div class="relative overflow-hidden rounded-xl border border-white/10 bg-[#232a3d] p-5 shadow-lg">
+                <div class="absolute -right-8 -top-10 h-32 w-32 rounded-full bg-[#d1111c]/20 blur-2xl"></div>
+                <div class="relative">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Welcome</p>
+                    <h2 class="mt-2 text-2xl font-extrabold text-white">Hello, {{ $user->name ?? $user->username ?? 'there' }} <span class="inline-block">👋</span></h2>
+                    <p class="mt-2 text-xs text-slate-400">Here's what's happening with your account today.</p>
+                </div>
             </div>
-        @endforeach
+
+            <div class="rounded-xl border border-white/10 bg-[#1f2638] p-6 shadow-lg">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Assets Balance</p>
+                        <p class="mt-2 text-xs font-semibold text-slate-300">Available Deposit Balance</p>
+                        <p class="numeric-font mt-2 text-4xl font-bold tracking-tight text-white">${{ number_format((float) ($user->balance ?? 0), 2) }}</p>
+                    </div>
+                    <span class="rounded-full border border-white/20 px-3 py-1 text-[10px] font-bold text-slate-300">USD</span>
+                </div>
+
+                <div class="mt-6 grid grid-cols-2 gap-3">
+                    <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">In</p>
+                        <p class="numeric-font mt-1 text-lg font-bold text-white">${{ number_format((float) ($user->total_deposits ?? 0), 2) }}</p>
+                    </div>
+                    <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Out</p>
+                        <p class="numeric-font mt-1 text-lg font-bold text-white">${{ number_format((float) ($user->total_withdrawals ?? 0), 2) }}</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 grid grid-cols-3 gap-2">
+                    <a href="{{ route('deposit') }}" class="rounded-lg bg-[#d1111c] px-3 py-2.5 text-center text-xs font-bold text-white transition hover:bg-[#b50e18]">Deposit</a>
+                    <a href="{{ route('invest') }}" class="rounded-lg bg-[#315cf0] px-3 py-2.5 text-center text-xs font-bold text-white transition hover:bg-[#2549c4]">Invest</a>
+                    <a href="{{ route('withdraw') }}" class="rounded-lg border border-white/20 px-3 py-2.5 text-center text-xs font-bold text-white transition hover:border-white/40 hover:bg-white/5">Withdraw</a>
+                </div>
+            </div>
+        </div>
     </div>
 
     <section class="rounded-xl border border-white/10 bg-[#1f2638] overflow-hidden" aria-labelledby="portfolio-performance-heading">
