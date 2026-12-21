@@ -14,6 +14,8 @@
         *{box-sizing:border-box;margin:0;padding:0}
         body{font-family:'Source Sans 3',Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
         a{color:var(--red);text-decoration:none}
+        ::selection{background:rgba(209,17,28,.18);color:#111}
+        input,select,button,a,textarea{-webkit-tap-highlight-color:rgba(209,17,28,.15)}
         .topbar{background:#fff;border-bottom:1px solid #e8e8e8;padding:16px 24px}
         .topbar-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
         .brand{display:inline-flex;align-items:center;gap:10px;color:#111;text-decoration:none}
@@ -46,12 +48,15 @@
         .btn-primary{background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(209,17,28,.16)}
         .btn-primary:hover{background:var(--red-dark)}
         .btn-ghost{color:#333;font-weight:600}
+        .panel.side{background:linear-gradient(180deg,rgba(17,17,20,.68),rgba(17,17,20,.82)),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;border-color:#2f2f2f;color:#fff}
         .side{padding:28px}
-        .side h3{font-size:22px;font-weight:800;margin-bottom:14px;color:#111}
+        .side h3{font-size:22px;font-weight:800;margin-bottom:14px;color:#fff}
         .side ul{list-style:none}
-        .side li{padding:12px 0;border-top:1px solid #ececec;font-size:15px;color:#444;line-height:1.7;padding-left:22px;position:relative}
-        .side li::before{content:"✓";position:absolute;left:0;top:12px;color:#1a8a4a;font-weight:800}
-        .side .box,.notice{margin-top:22px;background:#fafafa;border:1px solid #e8e8e8;border-radius:8px;padding:18px;font-size:14px;color:#555;line-height:1.7}
+        .side li{padding:12px 0;border-top:1px solid rgba(255,255,255,.18);font-size:15px;color:#f2f2f2;line-height:1.7;padding-left:22px;position:relative}
+        .side li::before{content:"✓";position:absolute;left:0;top:12px;color:#7ee0a0;font-weight:800}
+        .side .box{margin-top:22px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:18px;font-size:14px;color:#f3f3f3;line-height:1.7;backdrop-filter:blur(2px)}
+        .side .box a{color:#fff;text-decoration:underline}
+        .notice{margin-top:22px;background:#fafafa;border:1px solid #e8e8e8;border-radius:8px;padding:18px;font-size:14px;color:#555;line-height:1.7}
         .notice{margin-top:0;margin-bottom:22px}
         .footer{padding:24px;text-align:center;font-size:13px;color:#666}
         .footer a{color:#555;margin:0 10px}

@@ -14,6 +14,9 @@
         *{box-sizing:border-box;margin:0;padding:0}
         body{font-family:'Source Sans 3',Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
         a{color:var(--red);text-decoration:none} a:hover{text-decoration:underline}
+        ::selection{background:rgba(209,17,28,.18);color:#111}
+        input,select,button,a,textarea{-webkit-tap-highlight-color:rgba(209,17,28,.15)}
+        input[type=checkbox]{accent-color:var(--red)}
         .wrap{min-height:100vh;display:flex;flex-direction:column}
         .top{padding:28px 24px 10px;display:flex;justify-content:center}
         .brand{display:inline-flex;align-items:center;gap:10px;color:#111;text-decoration:none}
