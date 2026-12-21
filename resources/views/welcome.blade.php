@@ -116,14 +116,23 @@
         .hero-fade{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.10));z-index:3;pointer-events:none}
 
         /* Awards */
-        .awards{background:#1a1a1a;color:#fff;padding:56px 0}
-        .awards h2{font-size:34px;font-weight:800;text-align:center;margin-bottom:36px;letter-spacing:-.5px}
-        .awards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;align-items:start;text-align:center}
-        .award img{height:44px;width:auto;margin:0 auto 18px;filter:brightness(0) invert(1);opacity:.95}
-        .award h3{font-size:20px;font-weight:700;line-height:1.35;margin-bottom:6px}
-        .award p{font-size:15px;color:#d0d0d0;line-height:1.5}
-        .awards .link-row{text-align:center;margin-top:32px}
-        .awards .link-row a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+        .awards{background:#fff;color:#1a1a1a;padding:72px 0;border-top:1px solid #ececec;border-bottom:1px solid #ececec}
+        .awards-head{max-width:760px;margin:0 auto 38px;text-align:center}
+        .awards .eyebrow{justify-content:center;margin-bottom:16px}
+        .awards h2{font-size:42px;line-height:1.1;font-weight:800;letter-spacing:-1px;color:#111;margin-bottom:12px}
+        .awards-lead{font-size:18px;color:#5f5f5f;line-height:1.7}
+        .awards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:stretch}
+        .award{background:#fbfbfb;border:1px solid #e7e7e7;border-radius:10px;padding:28px 22px;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.03);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+        .award:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.06);border-color:#eadada}
+        .award-logo{min-height:52px;display:flex;align-items:center;margin-bottom:22px}
+        .award img{max-height:42px;max-width:170px;width:auto;height:auto;display:block}
+        .award img[alt="Kiplinger"]{filter:brightness(0) saturate(100%)}
+        .award-kicker{display:inline-block;margin-bottom:10px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--red)}
+        .award h3{font-size:22px;line-height:1.3;font-weight:800;margin-bottom:8px;color:#161616}
+        .award p{font-size:15px;color:#666;line-height:1.7}
+        .awards .link-row{text-align:center;margin-top:34px}
+        .awards .link-row a{display:inline-flex;align-items:center;gap:8px;color:#1a1a1a;font-weight:700;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:3px}
+        .awards .link-row a:hover{color:var(--red)}
 
         /* Sections below hero (kept clean/faithful) */
         .eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#555;margin-bottom:14px}
@@ -223,7 +232,12 @@
             .hero-sub{font-size:17px;line-height:1.6}
             .btn-primary{font-size:18px;padding:14px 30px;min-width:180px}
             .hero-art-wrap{padding:0 10px;margin-top:10px}
-            .value-cards,.pricing-grid,.stats,.awards-grid{grid-template-columns:1fr}
+            .awards{padding:56px 0}
+            .awards h2{font-size:34px}
+            .value-cards,.pricing-grid,.stats{grid-template-columns:1fr}
+            .awards-grid{grid-template-columns:1fr}
+            .award{padding:24px 20px;text-align:center}
+            .award-logo{justify-content:center}
             .section-title,.value h2,.pricing h2,.cta-band h2{font-size:34px}
             .footer-cols{grid-template-columns:1fr 1fr}
             .nav-actions .login{display:none}
@@ -352,30 +366,38 @@
     </section>
     <section class="awards">
         <div class="container">
-            <h2>Awarded by Industry Leaders. Year After Year.</h2>
+            <div class="awards-head">
+                <div class="eyebrow"><span class="dot"></span> Recognition</div>
+                <h2>Awarded by Industry Leaders</h2>
+                <p class="awards-lead">Trusted by traders worldwide and recognized year after year for platform quality, market access, and competitive pricing.</p>
+            </div>
             <div class="awards-grid">
                 <div class="award">
-                    <img src="https://www.interactivebrokers.com/images/web/logo-awards-section-broker-chooser.svg?v1" alt="BrokerChooser">
+                    <div class="award-logo"><img src="https://www.interactivebrokers.com/images/web/logo-awards-section-broker-chooser.svg?v1" alt="BrokerChooser"></div>
+                    <span class="award-kicker">BrokerChooser</span>
                     <h3>Best Online Broker</h3>
                     <p>Best Broker for Margin Trading</p>
                 </div>
                 <div class="award">
-                    <img src="https://www.interactivebrokers.com/images/web/logo-awards-section-stockbrokers.svg" alt="StockBrokers.com">
+                    <div class="award-logo"><img src="https://www.interactivebrokers.com/images/web/logo-awards-section-stockbrokers.svg" alt="StockBrokers.com"></div>
+                    <span class="award-kicker">StockBrokers.com</span>
                     <h3>#1 Professional Trading</h3>
                     <p>#1 International Trading</p>
                 </div>
                 <div class="award">
-                    <img src="https://www.interactivebrokers.com/images/web/logo-awards-section-investopedia.svg" alt="Investopedia">
+                    <div class="award-logo"><img src="https://www.interactivebrokers.com/images/web/logo-awards-section-investopedia.svg" alt="Investopedia"></div>
+                    <span class="award-kicker">Investopedia</span>
                     <h3>Best for Advanced Traders</h3>
                     <p>Best for International Trading</p>
                 </div>
                 <div class="award">
-                    <img src="https://www.interactivebrokers.com/images/dam/logos/awards/logo-kiplinger-wht.svg" alt="Kiplinger">
+                    <div class="award-logo"><img src="https://www.interactivebrokers.com/images/dam/logos/awards/logo-kiplinger-wht.svg" alt="Kiplinger"></div>
+                    <span class="award-kicker">Kiplinger</span>
                     <h3>#1 Overall Online Broker</h3>
                     <p>#1 in Investment Choices</p>
                 </div>
             </div>
-            <div class="link-row"><a href="/awards">View Awards</a></div>
+            <div class="link-row"><a href="/awards">View Awards &rarr;</a></div>
         </div>
     </section>
 
