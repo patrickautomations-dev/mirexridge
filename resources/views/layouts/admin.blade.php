@@ -81,7 +81,7 @@
                     'children' => [
                         ['label' => 'All Users', 'url' => route('admin.users.index'), 'active_route' => 'admin.users.*'],
                         ['label' => 'Active Users', 'url' => route('admin.users.index', ['status' => 'active'])],
-                        ['label' => 'Deactivated Users', 'url' => route('admin.users.index', ['status' => 'suspended']), 'count' => 0],
+                        ['label' => 'Deactivated Users', 'url' => route('admin.users.index', ['status' => 'suspended']), 'count' => $adminDeactivatedUsersCount ?? 0],
                         ['label' => 'Unverified Users'],
                         ['label' => 'KYC Setting'],
                         ['label' => 'KYC Request', 'url' => route('admin.requests.index', ['type' => 'all'])],
@@ -200,7 +200,7 @@
                                         @if(!empty($child['url']))
                                             <a href="{{ $child['url'] }}" class="flex items-center gap-2 rounded-md px-2 py-1.5 text-white/65 hover:text-white">
                                                 <span class="flex-1">{{ $child['label'] }}</span>
-                                                @if(isset($child['count']))<span class="rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-bold text-white">{{ $child['count'] }}</span>@endif
+                                                @if(isset($child['count']))<span data-deactivated-count="{{ $child['count'] }}" class="rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-bold text-white">{{ $child['count'] }}</span>@endif
                                                 @if(!empty($child['notification'])) {!! $notificationBell($child['notification']) !!} @endif
                                             </a>
                                         @else
@@ -269,7 +269,7 @@
                                         @if(!empty($child['url']))
                                             <a href="{{ $child['url'] }}" class="flex items-center gap-2 rounded-md px-2 py-1.5 text-white/65 hover:text-white">
                                                 <span class="flex-1">{{ $child['label'] }}</span>
-                                                @if(isset($child['count']))<span class="rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-bold text-white">{{ $child['count'] }}</span>@endif
+                                                @if(isset($child['count']))<span data-deactivated-count="{{ $child['count'] }}" class="rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-bold text-white">{{ $child['count'] }}</span>@endif
                                                 @if(!empty($child['notification'])) {!! $notificationBell($child['notification']) !!} @endif
                                             </a>
                                         @else

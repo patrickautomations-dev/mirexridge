@@ -5,16 +5,19 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Transaction;
 use App\Models\User;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class AdminTransactionController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $type = strtolower((string) $request->query('type', 'all'));
         $status = strtolower((string) $request->query('status', 'all'));
+        $userId = (int) $request->query('user_id', 0);
         $typeMap = ['all' => 'all', 'deposit' => 'deposit', 'withdrawal' => 'withdraw', 'withdraw' => 'withdraw', 'earnings' => 'earnings', 'earning' => 'earnings', 'investment' => 'investment'];
         $statusMap = ['all' => 'all', 'pending' => 'Pending', 'approved' => 'Approved', 'rejected' => 'Rejected', 'completed' => 'Completed', 'credited' => 'Credited'];
 
@@ -22,13 +25,24 @@ class AdminTransactionController extends Controller
         $status = $statusMap[$status] ?? 'all';
 
         $query = Transaction::with('user')->latest();
-        if ($type !== 'all') $query->where('type', $type);
-        if ($status !== 'all') $query->where('status', $status);
+        if ($type !== 'all') {
+            $query->where('type', $type);
+        }
+        if ($status !== 'all') {
+            $query->where('status', $status);
+        }
+        if ($userId > 0) {
+            $query->where('user_id', $userId);
+        }
+
+        $selectedUser = $userId > 0 ? User::find($userId) : null;
 
         return view('admin.requests', [
             'transactions' => $query->paginate(25)->withQueryString(),
             'type' => $type,
             'status' => $status,
+            'userId' => $selectedUser?->id,
+            'selectedUser' => $selectedUser,
             'users' => User::orderBy('name')->get(['id', 'name', 'email']),
         ]);
     }
@@ -47,14 +61,14 @@ class AdminTransactionController extends Controller
         try {
             DB::transaction(function () use ($validated) {
                 $user = User::lockForUpdate()->findOrFail($validated['user_id']);
-                $tx = new Transaction();
+                $tx = new Transaction;
                 $tx->user_id = $user->id;
                 $tx->type = $validated['type'];
                 $tx->title = $validated['title'];
                 $tx->details = $validated['details'] ?? null;
                 $tx->amount = $validated['amount'];
                 $tx->status = 'Pending';
-                $tx->reference = strtoupper(substr($validated['type'], 0, 3)) . '-' . strtoupper(\Illuminate\Support\Str::random(8));
+                $tx->reference = strtoupper(substr($validated['type'], 0, 3)).'-'.strtoupper(Str::random(8));
                 $tx->meta = ['created_by_admin' => auth()->id()];
                 $tx->save();
 
@@ -114,6 +128,7 @@ class AdminTransactionController extends Controller
 
         $label = ucfirst($transaction->type);
         $msg = $validated['status'] === 'Approved' ? "{$label} request approved." : "{$label} request rejected.";
+
         return back()->with('toast', $msg)->with('toast_type', $validated['status'] === 'Approved' ? 'success' : 'info');
     }
 

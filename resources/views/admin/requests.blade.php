@@ -15,6 +15,7 @@
             <a href="{{ route('admin.dashboard') }}" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600">Back to dashboard</a>
         </div>
         <form method="GET" action="{{ route('admin.requests.index') }}" class="mt-5 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
+            @if($userId)<input type="hidden" name="user_id" value="{{ $userId }}">@endif
             <select name="type" class="rounded-lg border border-slate-200 px-3 py-2 text-sm">
                 @foreach($types as $v => $label)<option value="{{ $v }}" {{ $type===$v?'selected':'' }}>{{ $label }}</option>@endforeach
             </select>
@@ -23,6 +24,7 @@
             </select>
             <button type="submit" class="rounded-lg bg-[#d1111c] px-4 py-2 text-sm font-bold text-white">Filter</button>
         </form>
+        @if($selectedUser)<p class="mt-3 text-xs text-slate-500">Showing logs for <span class="font-semibold text-slate-900">{{ $selectedUser->name }}</span>. <a href="{{ route('admin.requests.index', ['type' => $type, 'status' => $status]) }}" class="font-semibold text-[#d1111c]">Clear user filter</a></p>@endif
     </div>
 
     <div class="overflow-x-auto">

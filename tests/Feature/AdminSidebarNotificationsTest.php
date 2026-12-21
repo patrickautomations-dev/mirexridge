@@ -89,4 +89,25 @@ class AdminSidebarNotificationsTest extends TestCase
             ->assertDontSee('data-notification="withdraw"', false)
             ->assertDontSee('data-notification="investment"', false);
     }
+
+    public function test_deactivated_accounts_count_shows_on_admin_sidebar(): void
+    {
+        $admin = User::factory()->create([
+            'username' => 'sidebar_admin',
+            'is_admin' => true,
+        ]);
+        User::factory()->count(2)->sequence(
+            ['username' => 'deactivated_one'],
+            ['username' => 'deactivated_two'],
+        )->create(['is_active' => false]);
+        User::factory()->count(3)->sequence(
+            ['username' => 'active_one'],
+            ['username' => 'active_two'],
+            ['username' => 'active_three'],
+        )->create(['is_active' => true]);
+
+        $this->actingAs($admin)->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('data-deactivated-count="2"', false);
+    }
 }

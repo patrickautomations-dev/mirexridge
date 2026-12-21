@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -51,5 +52,58 @@ class UserDetailsPageTest extends TestCase
             ->assertSee('Delete Account')
             ->assertSee('Save profile details')
             ->assertSee('Recent Transactions');
+    }
+
+    public function test_user_details_log_links_filter_requests_to_that_user(): void
+    {
+        $admin = User::factory()->create([
+            'username' => 'logs_admin',
+            'is_admin' => true,
+        ]);
+        $managedUser = User::factory()->create([
+            'username' => 'managed_trader',
+            'name' => 'Managed Trader',
+        ]);
+        $otherUser = User::factory()->create([
+            'username' => 'other_trader',
+            'name' => 'Other Trader',
+        ]);
+
+        foreach ([
+            ['deposit', 'Managed deposit'],
+            ['earnings', 'Managed commission'],
+            ['investment', 'Managed investment'],
+        ] as [$type, $title]) {
+            Transaction::create([
+                'user_id' => $managedUser->id,
+                'type' => $type,
+                'title' => $title,
+                'amount' => 100,
+                'status' => 'Approved',
+                'reference' => strtoupper($type).'-MANAGED-'.$title,
+            ]);
+        }
+        Transaction::create([
+            'user_id' => $otherUser->id,
+            'type' => 'deposit',
+            'title' => 'Other deposit',
+            'amount' => 250,
+            'status' => 'Approved',
+            'reference' => 'DEP-OTHER',
+        ]);
+
+        $this->actingAs($admin)->get(route('admin.users.show', $managedUser))
+            ->assertOk()
+            ->assertSee(e(route('admin.requests.index', ['user_id' => $managedUser->id, 'type' => 'deposit'])), false)
+            ->assertSee(e(route('admin.requests.index', ['user_id' => $managedUser->id, 'type' => 'earnings'])), false)
+            ->assertSee(e(route('admin.requests.index', ['user_id' => $managedUser->id, 'type' => 'investment'])), false);
+
+        $this->actingAs($admin)->get(route('admin.requests.index', ['user_id' => $managedUser->id, 'type' => 'deposit']))
+            ->assertOk()
+            ->assertSee('Managed Trader')
+            ->assertSee('Managed deposit')
+            ->assertDontSee('Other deposit')
+            ->assertDontSee('Managed commission')
+            ->assertDontSee('Managed investment');
     }
 }
