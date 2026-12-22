@@ -33,7 +33,7 @@ class DashboardAssetsBalanceTest extends TestCase
             ->assertSee(route('invest'))
             ->assertSee(route('withdraw'))
             ->assertSee('xl:grid-cols-[minmax(0,0.9fr)_minmax(0,2fr)]', false)
-            ->assertSee('xl:order-1', false)
-            ->assertSee('xl:order-2', false);
+            ->assertSee('space-y-4 order-1 xl:order-1', false)
+            ->assertSee('sm:grid-cols-2 order-2 xl:order-2', false);
     }
 }

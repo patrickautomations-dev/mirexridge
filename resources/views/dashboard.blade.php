@@ -29,7 +29,7 @@
 
     <!-- Stat Cards -->
     <div class="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,2fr)]">
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:order-2">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 order-2 xl:order-2">
             @foreach($stats as $stat)
                 <div class="rounded-xl border border-white/10 bg-[#232a3d] p-5 shadow-lg">
                     <div class="flex items-start justify-between">
@@ -54,7 +54,7 @@
             @endforeach
         </div>
 
-        <div class="space-y-4 xl:order-1">
+        <div class="space-y-4 order-1 xl:order-1">
             <div class="relative overflow-hidden rounded-xl border border-white/10 bg-[#232a3d] p-5 shadow-lg">
                 <div class="absolute -right-8 -top-10 h-32 w-32 rounded-full bg-[#d1111c]/20 blur-2xl"></div>
                 <div class="relative">
