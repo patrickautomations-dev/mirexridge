@@ -124,12 +124,12 @@
         </div>
         <div class="plans">
             <article class="plan-card">
-                <div class="plan-badge">MirexRidge Core</div>
-                <h3>Core</h3>
+                <div class="plan-badge">MirexRidge LITE</div>
+                <h3>LITE</h3>
                 <p class="plan-sub">Best for long-term investors and straightforward stock investing.</p>
                 <div class="plan-row">
                     <div class="plan-row-label">US Exchange-Listed Stock Commissions</div>
-                    <div class="plan-row-value">Commission-free</div>
+                    <div class="plan-row-value">$0.00</div>
                 </div>
                 <div class="plan-row">
                     <div class="plan-row-label">Trading Experience</div>
@@ -152,12 +152,12 @@
                 </div>
             </article>
             <article class="plan-card featured">
-                <div class="plan-badge">MirexRidge Pro</div>
-                <h3>Pro</h3>
+                <div class="plan-badge">MirexRidge PRO</div>
+                <h3>PRO</h3>
                 <p class="plan-sub">Best for active and advanced traders who need deeper tools and control.</p>
                 <div class="plan-row">
                     <div class="plan-row-label">US Exchange-Listed Stock Commissions</div>
-                    <div class="plan-row-value">Low, transparent pricing</div>
+                    <div class="plan-row-value">$0.005 per share</div>
                 </div>
                 <div class="plan-row">
                     <div class="plan-row-label">Trading Experience</div>
@@ -186,10 +186,10 @@
             <div class="compare-table-wrap">
                 <table class="compare-table">
                     <thead>
-                        <tr><th>Features</th><th>MirexRidge Core</th><th>MirexRidge Pro</th></tr>
+                        <tr><th>Features</th><th>MirexRidge LITE</th><th>MirexRidge PRO</th></tr>
                     </thead>
                     <tbody>
-                        <tr><th>US Stocks / ETFs</th><td>Commission-free</td><td>Low, transparent pricing</td></tr>
+                        <tr><th>US Stocks / ETFs</th><td>$0.00</td><td>$0.005 per share</td></tr>
                         <tr><th>Options, Futures, Currencies &amp; Bonds</th><td>Simple pricing</td><td>Flexible pricing options</td></tr>
                         <tr><th>Minimum Balance</th><td>USD 0</td><td>USD 0</td></tr>
                         <tr><th>Maintenance Fee</th><td>USD 0</td><td>USD 0</td></tr>

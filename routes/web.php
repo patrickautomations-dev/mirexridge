@@ -279,6 +279,10 @@ Route::get('/{slug}', function (string $slug) {
         return view('pages.platforms');
     }
 
+    if ($slug === 'pricing') {
+        return view('pages.pricing');
+    }
+
     $pages = [
         'why-mirexridge' => ['title' => 'Why MirexRidge', 'eyebrow' => 'Why MirexRidge', 'heading' => 'Lower Costs. Better Returns.', 'lead' => 'MirexRidge gives traders and investors access to global markets, powerful platforms, and competitive pricing built for performance.', 'items' => ['Global market access across stocks, options, futures, currencies, bonds, and funds', 'Powerful desktop, web, and mobile trading platforms', 'Transparent pricing and margin rates designed for active and long-term investors', 'Security and risk practices built to protect client assets']],
         'products' => ['title' => 'Products', 'eyebrow' => 'Products', 'heading' => 'Access Global Products in One Platform', 'lead' => 'Trade and invest across major asset classes from a single MirexRidge account.', 'items' => ['Stocks & ETFs', 'Options & Futures', 'Currencies & Metals', 'Bonds, Mutual Funds & More']],
