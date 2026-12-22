@@ -57,7 +57,8 @@
     .feature-list h3{font-size:21px;color:#111;margin-bottom:6px;letter-spacing:-.3px}
     .feature-list p{font-size:16px;line-height:1.7;color:#555}
     .feature-list a{color:var(--red);font-weight:700;font-size:15px;display:inline-block;margin-top:6px;text-decoration:underline}
-    .fraction-table{width:100%;border-collapse:collapse;margin-top:22px;background:#fff;border:1px solid #e5e5e5;border-radius:8px;overflow:hidden;font-size:15px}
+    .fraction-table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;margin-top:22px;background:#fff;border:1px solid #e5e5e5;border-radius:8px}
+    .fraction-table{width:100%;min-width:520px;border-collapse:collapse;font-size:15px}
     .fraction-table th,.fraction-table td{padding:14px 18px;border-bottom:1px solid #eee;text-align:left}
     .fraction-table thead th{background:#12161d;color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.7px}
     .fraction-note{margin-top:10px;font-size:13px;color:#777;line-height:1.6}
@@ -193,17 +194,19 @@
                 <div class="prod-eyebrow">Fractional investing</div>
                 <h2 style="font-size:42px;line-height:1.12;letter-spacing:-1px;color:#111;margin-bottom:16px">Fractional Shares Let You Invest Regardless of Share Price</h2>
                 <p style="font-size:19px;line-height:1.7;color:#555">Buy or sell eligible stocks using fractional shares by choosing the amount you want to invest rather than the number of full shares.</p>
-                <table class="fraction-table">
-                    <thead>
-                        <tr><th>Stock</th><th>Share Price</th><th>Amount Invested</th><th>Fractional Share %</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Company A</td><td>$500.00</td><td>$25</td><td>5.00%</td></tr>
-                        <tr><td>Company B</td><td>$250.00</td><td>$25</td><td>10.00%</td></tr>
-                        <tr><td>Company C</td><td>$1,000.00</td><td>$25</td><td>2.50%</td></tr>
-                    </tbody>
-                </table>
-                <p class="fraction-note">Illustrative example only. Share prices are examples and are not recommendations. Fractional share availability depends on the security and account eligibility.</p>
+                <div class="fraction-table-wrap">
+                    <table class="fraction-table">
+                        <thead>
+                            <tr><th>Stock</th><th>Share Price</th><th>Amount Invested</th><th>Fractional Share %</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Company A</td><td>$500.00</td><td>$25</td><td>5.00%</td></tr>
+                            <tr><td>Company B</td><td>$250.00</td><td>$25</td><td>10.00%</td></tr>
+                            <tr><td>Company C</td><td>$1,000.00</td><td>$25</td><td>2.50%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="fraction-note">Swipe the table sideways to view all columns. Illustrative example only. Share prices are examples and are not recommendations. Fractional share availability depends on the security and account eligibility.</p>
             </div>
             <div class="media"><img src="{{ asset('images/products/about-stocks.jpg') }}" alt="Stocks market display"></div>
         </div>
