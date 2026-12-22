@@ -66,10 +66,15 @@
     .edu-card h3{font-size:22px;color:#111;margin-bottom:10px}
     .edu-card p{font-size:16px;line-height:1.7;color:#555;margin-bottom:14px}
     .edu-card a{color:var(--red);font-weight:700;text-decoration:underline}
+    .funding-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .funding-card{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:24px;text-align:center}
+    .funding-min{font-size:34px;font-weight:800;color:var(--red);letter-spacing:-1px;line-height:1.1;margin-bottom:12px}
+    .funding-card h3{font-size:19px;color:#111;margin-bottom:8px}
+    .funding-card p{font-size:14px;line-height:1.6;color:#555}
     .final-cta{position:relative;background:linear-gradient(90deg,rgba(10,14,20,.9),rgba(10,14,20,.65)),url('{{ asset('images/products/stocks-team.jpg') }}') center/cover no-repeat;color:#fff;padding:76px 0;text-align:center}
     .final-cta h2{font-size:40px;color:#fff;letter-spacing:-1px;margin-bottom:22px}
     .disclosure{padding:28px 0;background:#f2f2f2;font-size:12px;line-height:1.7;color:#666}
-    @media(max-width:1000px){.advantage-grid,.plans,.split-media,.edu-grid{grid-template-columns:1fr}.split-media.reverse .media{order:0}.product-hero h1{font-size:44px}.prod-head h2{font-size:36px}}
+    @media(max-width:1000px){.advantage-grid,.plans,.split-media,.edu-grid{grid-template-columns:1fr}.funding-grid{grid-template-columns:repeat(2,1fr)}.split-media.reverse .media{order:0}.product-hero h1{font-size:44px}.prod-head h2{font-size:36px}}
     @media(max-width:700px){.product-hero{padding:48px 0 0}.product-hero h1{font-size:36px}.prod-section{padding:52px 0}.final-cta h2{font-size:32px}}
 </style>
 
@@ -77,7 +82,7 @@
     <div class="container">
         <div class="eyebrow"><span class="dot"></span> Products</div>
         <h1>Trade Stocks Globally from a Single Screen</h1>
-        <p class="lead">Access global stock markets, powerful trading tools, and transparent pricing from one MirexRidge account.</p>
+        <p class="lead">Access global stocks, crypto, forex, and more with powerful trading tools and transparent pricing from one MirexRidge account.</p>
         <div class="actions">
             <a class="btn btn-primary" href="{{ route('register') }}">Open Account</a>
             <a class="btn btn-outline" href="{{ route('page.show', 'pricing') }}" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)">View Pricing</a>
@@ -88,7 +93,8 @@
             <a class="product-tab" href="#" aria-disabled="true">Options</a>
             <a class="product-tab" href="#" aria-disabled="true">Futures / FOPs</a>
             <a class="product-tab" href="#" aria-disabled="true">Event Contracts</a>
-            <a class="product-tab" href="#" aria-disabled="true">Spot Currencies</a>
+            <a class="product-tab" href="#" aria-disabled="true">Crypto</a>
+            <a class="product-tab" href="#" aria-disabled="true">Forex</a>
             <a class="product-tab" href="#" aria-disabled="true">US Spot Gold</a>
             <a class="product-tab" href="#" aria-disabled="true">Bonds</a>
             <a class="product-tab" href="#" aria-disabled="true">Mutual Funds</a>
@@ -102,11 +108,13 @@
         <div class="prod-head">
             <div class="prod-eyebrow">The MirexRidge Advantage</div>
             <h2>Everything You Need to Trade Stocks With Confidence</h2>
-            <p>Transparent pricing, broad market access, and professional tools built to help more of your returns stay invested.</p>
+            <p>Transparent pricing, broad market access across stocks, crypto, forex, and more, and professional tools built to help more of your returns stay invested.</p>
         </div>
         <div class="advantage-grid">
             <div class="advantage-item">Low, transparent commissions without unnecessary account or platform fees.</div>
             <div class="advantage-item">Trade stocks across global markets from one unified screen.</div>
+            <div class="advantage-item">Trade BTC, ETH, USDT, and other supported crypto assets with instant funding options.</div>
+            <div class="advantage-item">Access major, minor, and emerging-market forex pairs with tight spreads.</div>
             <div class="advantage-item">Competitive financing options for eligible margin accounts.</div>
             <div class="advantage-item">Professional platforms, mobile apps, order types, and research tools.</div>
             <div class="advantage-item">Transparent shortable inventory and availability tools.</div>
@@ -118,88 +126,19 @@
 <section class="prod-section alt">
     <div class="container">
         <div class="prod-head center">
-            <div class="prod-eyebrow">Choose Your Service Plan</div>
-            <h2>Choose the Plan That Fits How You Trade</h2>
-            <p>Compare plans and choose the best fit for your trading style. You can switch plans as your needs change.</p>
+            <div class="prod-eyebrow">Funding Plans</div>
+            <h2>Choose the Plan That Fits Your Deposit</h2>
+            <p>Four transparent funding tiers from $500 to $50,000, each with instant deposit and withdrawal.</p>
         </div>
-        <div class="plans">
-            <article class="plan-card">
-                <div class="plan-badge">MirexRidge LITE</div>
-                <h3>LITE</h3>
-                <p class="plan-sub">Best for long-term investors and straightforward stock investing.</p>
-                <div class="plan-row">
-                    <div class="plan-row-label">US Exchange-Listed Stock Commissions</div>
-                    <div class="plan-row-value">$0.00</div>
-                </div>
-                <div class="plan-row">
-                    <div class="plan-row-label">Trading Experience</div>
-                    <ul>
-                        <li>Simple account setup and funding</li>
-                        <li>Access to web and mobile platforms</li>
-                        <li>Clear, straightforward pricing</li>
-                    </ul>
-                </div>
-                <div class="plan-row">
-                    <div class="plan-row-label">Additional Benefits</div>
-                    <ul>
-                        <li>No minimums for general investment accounts</li>
-                        <li>No inactivity fees</li>
-                        <li>No added ticket or platform fees</li>
-                    </ul>
-                </div>
-                <div class="actions" style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
-                    <a class="btn btn-primary" href="{{ route('register') }}">Open Account</a>
-                </div>
-            </article>
-            <article class="plan-card featured">
-                <div class="plan-badge">MirexRidge PRO</div>
-                <h3>PRO</h3>
-                <p class="plan-sub">Best for active and advanced traders who need deeper tools and control.</p>
-                <div class="plan-row">
-                    <div class="plan-row-label">US Exchange-Listed Stock Commissions</div>
-                    <div class="plan-row-value">$0.005 per share</div>
-                </div>
-                <div class="plan-row">
-                    <div class="plan-row-label">Trading Experience</div>
-                    <ul>
-                        <li>Full access to professional trading platforms</li>
-                        <li>Advanced order types and execution tools</li>
-                        <li>Deeper market research and analytics</li>
-                    </ul>
-                </div>
-                <div class="plan-row">
-                    <div class="plan-row-label">Additional Benefits</div>
-                    <ul>
-                        <li>Competitive financing and cash options</li>
-                        <li>No inactivity fees</li>
-                        <li>No added ticket or platform fees</li>
-                    </ul>
-                </div>
-                <div class="actions" style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
-                    <a class="btn btn-primary" href="{{ route('register') }}">Open Account</a>
-                    <a class="btn btn-outline" href="{{ route('page.show', 'pricing') }}">View Pricing</a>
-                </div>
-            </article>
+        <div class="funding-grid">
+            <article class="funding-card"><div class="funding-min">$500</div><h3>Basic plan</h3><p>25% ROI · 5% referral bonus</p></article>
+            <article class="funding-card"><div class="funding-min">$1,000</div><h3>Standard plan</h3><p>30% ROI · 5% referral bonus</p></article>
+            <article class="funding-card"><div class="funding-min">$10,000</div><h3>Silver plan</h3><p>35% ROI · 5% referral bonus</p></article>
+            <article class="funding-card"><div class="funding-min">$50,000</div><h3>Gold plan</h3><p>40% ROI · 5% referral bonus</p></article>
         </div>
-        <details class="compare-wrap">
-            <summary class="compare-toggle">Which Plan is Best for You? Compare Features</summary>
-            <div class="compare-table-wrap">
-                <table class="compare-table">
-                    <thead>
-                        <tr><th>Features</th><th>MirexRidge LITE</th><th>MirexRidge PRO</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><th>US Stocks / ETFs</th><td>$0.00</td><td>$0.005 per share</td></tr>
-                        <tr><th>Options, Futures, Currencies &amp; Bonds</th><td>Simple pricing</td><td>Flexible pricing options</td></tr>
-                        <tr><th>Minimum Balance</th><td>USD 0</td><td>USD 0</td></tr>
-                        <tr><th>Maintenance Fee</th><td>USD 0</td><td>USD 0</td></tr>
-                        <tr><th>Trading Platforms</th><td>Web &amp; Mobile</td><td>Web, Mobile &amp; Advanced Tools</td></tr>
-                        <tr><th>Order Types &amp; Analytics</th><td>Core order tools</td><td>Advanced order types and analytics</td></tr>
-                        <tr><th>Research &amp; Reporting</th><td>Standard reporting</td><td>Professional reporting and insights</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </details>
+        <div class="actions" style="text-align:center;margin-top:28px">
+            <a class="btn btn-primary" href="{{ route('page.show', 'pricing') }}">View Full Pricing</a>
+        </div>
     </div>
 </section>
 

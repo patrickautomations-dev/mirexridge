@@ -8,8 +8,8 @@ $corePlatforms = [
         'name' => 'MirexRidge Desktop',
         'levels' => ['Beginner', 'Intermediate', 'Advanced'],
         'kind' => 'Desktop',
-        'description' => 'Built for speed and simplicity, MirexRidge Desktop is a fully featured platform for active traders.',
-        'bestFor' => ['Active traders', 'Options traders', 'Global investors'],
+        'description' => 'Built for speed and simplicity, MirexRidge Desktop is a fully featured platform for trading stocks, options, forex, and crypto.',
+        'bestFor' => ['Active traders', 'Options traders', 'Crypto & Forex traders', 'Global investors'],
         'image' => 'desktop.png',
         'action' => 'Get MirexRidge Desktop',
         'href' => route('register'),
@@ -28,8 +28,8 @@ $corePlatforms = [
         'name' => 'MirexRidge Mobile',
         'levels' => ['Intermediate', 'Advanced'],
         'kind' => 'Mobile',
-        'description' => 'Trade global markets, manage options, and track performance with real-time data wherever you are.',
-        'bestFor' => ['Intermediate investors', 'Advanced investors', 'Trading on the go'],
+        'description' => 'Trade global markets, manage options, monitor forex pairs, and track crypto with real-time data wherever you are.',
+        'bestFor' => ['Intermediate investors', 'Advanced investors', 'Crypto & Forex on the go'],
         'image' => 'mobile.png',
         'action' => 'Get MirexRidge Mobile',
         'href' => route('register'),
@@ -60,8 +60,8 @@ $specializedPlatforms = [
         'name' => 'MirexRidge APIs',
         'levels' => ['Advanced'],
         'kind' => 'Desktop',
-        'description' => 'Automate your strategy through REST, Python, FIX, or our native API. Integrate custom models, connect trading systems, and build proprietary workflows.',
-        'bestFor' => ['Quant developers', 'Systematic traders', 'Technical users'],
+        'description' => 'Automate equity, forex, and digital asset strategies through REST, Python, FIX, or our native API. Integrate custom models, connect trading systems, and build proprietary workflows.',
+        'bestFor' => ['Quant developers', 'Systematic traders', 'Crypto & Forex API users', 'Technical users'],
         'image' => 'apis.png',
         'action' => 'Explore APIs',
         'href' => route('page.show', 'support'),
@@ -87,13 +87,22 @@ $specializedPlatforms = [
         'href' => route('register'),
     ],
 ];
+$markets = [
+    ['name' => 'Cryptocurrencies', 'tag' => 'Digital Assets', 'text' => 'Trade Bitcoin, Ethereum, Tether, and other supported digital assets with transparent spreads, instant deposit and withdrawal, and account-level risk controls.', 'assets' => ['BTC', 'ETH', 'USDT', 'More']],
+    ['name' => 'Forex', 'tag' => 'Spot Currencies', 'text' => 'Trade major, minor, and emerging-market currency pairs with tight spreads, deep liquidity, and advanced order types across web, desktop, and mobile.', 'assets' => ['EUR/USD', 'GBP/USD', 'USD/JPY', 'AUD/USD']],
+    ['name' => 'Stocks & ETFs', 'tag' => 'Global Equities', 'text' => 'Invest in US and international equities and exchange-traded funds, including fractional shares on eligible securities.', 'assets' => ['US Stocks', 'Global ETFs', 'Fractional']],
+    ['name' => 'Options & Futures', 'tag' => 'Derivatives', 'text' => 'Build multi-leg options strategies, manage futures positions, and use advanced analytics across derivatives markets.', 'assets' => ['Options', 'Futures', 'FOPs']],
+    ['name' => 'Metals & Commodities', 'tag' => 'Hard Assets', 'text' => 'Access gold, silver, and other commodities to diversify your portfolio and manage exposure across market cycles.', 'assets' => ['Gold', 'Silver', 'Commodities']],
+    ['name' => 'Bonds & Funds', 'tag' => 'Fixed Income', 'text' => 'Add government and corporate bonds, mutual funds, and structured products to a single unified portfolio.', 'assets' => ['Bonds', 'Mutual Funds', 'Structured']],
+];
 $matrix = [
     ['title' => 'Supported Investment Products', 'rows' => [
         ['Stocks/ETFs', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'N', 'Y'],
         ['Options', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'N', 'Y'],
         ['Mutual Funds', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'N', 'Y'],
+        ['Cryptocurrencies (BTC, ETH, USDT & More)', 'Y', 'Y', 'Y', 'N', 'Y', 'Y', 'N', 'N'],
         ['Futures (Incl. Futures Options)', 'Y', 'Y', 'Y', 'N', 'Y', 'Y', 'N', 'N'],
-        ['Spot Currencies', 'Y', 'Y', 'Y', 'N', 'Y', 'Y', 'N', 'N'],
+        ['Forex / Spot Currencies', 'Y', 'Y', 'Y', 'N', 'Y', 'Y', 'N', 'N'],
         ['Combinations', 'Y', 'Y', 'Y', 'N', 'Y', 'Y', 'N', 'N'],
         ['Warrants', 'Y', 'N', 'Y', 'N', 'Y', 'Y', 'N', 'N'],
         ['Bonds', 'Y', 'Y', 'Y', 'N', 'Y', 'Y', 'N', 'N'],
@@ -212,6 +221,13 @@ $matrix = [
     .highlight-strip .inner{display:flex;flex-wrap:wrap;justify-content:space-around;gap:20px;align-items:center}
     .highlight-item{text-align:center;font-size:16px;font-weight:800;letter-spacing:.3px}
     .highlight-item span{display:block;font-size:12px;font-weight:600;color:#aab4c0;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+    .market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .market-card{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:26px;box-shadow:0 8px 22px rgba(0,0,0,.03)}
+    .market-tag{display:inline-block;padding:5px 10px;border-radius:999px;background:#fdebec;color:var(--red);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px}
+    .market-card h3{font-size:23px;color:#111;letter-spacing:-.4px;margin-bottom:10px}
+    .market-card p{font-size:15px;line-height:1.7;color:#555;margin-bottom:18px}
+    .asset-chips{display:flex;flex-wrap:wrap;gap:8px}
+    .asset-chip{padding:6px 10px;border-radius:6px;background:#f4f5f7;color:#333;font-size:12px;font-weight:800;letter-spacing:.3px}
     .feature-accordion{background:#fff;border:1px solid #e5e5e5;border-radius:8px;margin-bottom:12px;overflow:hidden}
     .feature-accordion summary{cursor:pointer;padding:18px 24px;font-size:18px;font-weight:800;color:#111;list-style:none;display:flex;align-items:center;justify-content:space-between}
     .feature-accordion summary::-webkit-details-marker{display:none}
@@ -230,8 +246,8 @@ $matrix = [
     .final-cta{position:relative;background:linear-gradient(90deg,rgba(10,14,20,.92),rgba(10,14,20,.72)),url('{{ asset('images/products/stocks-team.jpg') }}') center/cover no-repeat;color:#fff;padding:76px 0;text-align:center}
     .final-cta h2{font-size:40px;color:#fff;letter-spacing:-1px;margin-bottom:22px}
     .disclosure{padding:28px 0;background:#f2f2f2;font-size:12px;line-height:1.7;color:#666}
-    @media(max-width:1000px){.platform-grid,.platform-grid.specialized{grid-template-columns:repeat(2,minmax(0,1fr))}.platform-grid.specialized .platform-card:last-child:nth-child(odd){grid-column:auto}.platform-hero h1{font-size:44px}.plat-head h2{font-size:36px}}
-    @media(max-width:700px){.platform-grid,.platform-grid.specialized{grid-template-columns:1fr}.platform-hero{padding:48px 0}.platform-hero h1{font-size:36px}.plat-section{padding:52px 0}.final-cta h2{font-size:32px}}
+    @media(max-width:1000px){.platform-grid,.platform-grid.specialized,.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.platform-grid.specialized .platform-card:last-child:nth-child(odd){grid-column:auto}.platform-hero h1{font-size:44px}.plat-head h2{font-size:36px}}
+    @media(max-width:700px){.platform-grid,.platform-grid.specialized,.market-grid{grid-template-columns:1fr}.platform-hero{padding:48px 0}.platform-hero h1{font-size:36px}.plat-section{padding:52px 0}.final-cta h2{font-size:32px}}
 </style>
 
 <section class="platform-hero">
@@ -289,7 +305,7 @@ $matrix = [
     <div class="container">
         <div class="inner">
             <div class="highlight-item"><span>Access</span>Desktop, Web &amp; Mobile</div>
-            <div class="highlight-item"><span>Coverage</span>Stocks, Options, Futures &amp; More</div>
+            <div class="highlight-item"><span>Coverage</span>Stocks, Crypto, Forex &amp; More</div>
             <div class="highlight-item"><span>Tools</span>Research, Analytics &amp; APIs</div>
             <div class="highlight-item"><span>Design</span>Scalable From Beginner to Pro</div>
         </div>
@@ -328,6 +344,30 @@ $matrix = [
                             <a class="btn btn-primary" href="{{ $platform['href'] }}">{{ $platform['action'] }}</a>
                             <a class="btn btn-outline" href="#compare-platforms">Explore Features</a>
                         </div>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<section class="plat-section">
+    <div class="container">
+        <div class="plat-head">
+            <div class="plat-eyebrow">Markets &amp; Instruments</div>
+            <h2>Crypto, Forex, and Every Major Market in One Place</h2>
+            <p>Trade digital assets, currencies, equities, derivatives, commodities, and fixed income from a single MirexRidge account.</p>
+        </div>
+        <div class="market-grid">
+            @foreach ($markets as $market)
+                <article class="market-card">
+                    <span class="market-tag">{{ $market['tag'] }}</span>
+                    <h3>{{ $market['name'] }}</h3>
+                    <p>{{ $market['text'] }}</p>
+                    <div class="asset-chips">
+                        @foreach ($market['assets'] as $asset)
+                            <span class="asset-chip">{{ $asset }}</span>
+                        @endforeach
                     </div>
                 </article>
             @endforeach
