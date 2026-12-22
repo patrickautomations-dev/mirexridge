@@ -58,7 +58,6 @@
             <a href="{{ route('page.show','products') }}">Products</a>
             <a href="{{ route('page.show','platforms') }}">Platforms</a>
             <a href="{{ route('page.show','pricing') }}">Pricing</a>
-            <a href="{{ route('page.show','education') }}">Education</a>
             <a href="{{ route('page.show','support') }}">Support</a>
         </nav>
         <div class="nav-actions">

@@ -261,7 +261,6 @@
                 <a href="/products">Products</a>
                 <a href="/platforms">Platforms</a>
                 <a href="/pricing">Pricing</a>
-                <a href="/education">Education</a>
                 <a href="/support">Support</a>
             </nav>
                     <div class="nav-actions">
@@ -303,7 +302,6 @@
             <a href="/products">Products</a>
             <a href="/platforms">Platforms</a>
             <a href="/pricing">Pricing</a>
-            <a href="/education">Education</a>
             <a href="/support">Support</a>
         </nav>
         <div class="mobile-menu-actions">
