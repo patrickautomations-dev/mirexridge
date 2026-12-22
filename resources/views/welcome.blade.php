@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MirexRidge</title>
+    <title>MirexBroker</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -252,12 +252,12 @@
 <body>
     <header class="topbar">
         <div class="container">
-            <a class="brand" href="/" aria-label="MirexRidge home">
+            <a class="brand" href="/" aria-label="MirexBroker home">
                 <img src="{{ asset('images/logo.svg') }}" alt="" class="site-logo" aria-hidden="true">
-                <span class="brand-name">MirexRidge</span>
+                <span class="brand-name">MirexBroker</span>
             </a>
             <nav class="nav" aria-label="Primary">
-                <a href="/why-mirexridge">Why MirexRidge</a>
+                <a href="/why-mirexridge">Why MirexBroker</a>
                 <a href="/products">Products</a>
                 <a href="/platforms">Platforms</a>
                 <a href="/pricing">Pricing</a>
@@ -283,9 +283,9 @@
     <div class="mobile-menu-backdrop" data-mobile-menu-backdrop></div>
     <aside class="mobile-menu" id="mobile-menu" aria-hidden="true">
         <div class="mobile-menu-head">
-            <a class="brand" href="/" aria-label="MirexRidge home">
+            <a class="brand" href="/" aria-label="MirexBroker home">
                 <img src="{{ asset('images/logo.svg') }}" alt="" class="site-logo" aria-hidden="true" style="height:36px">
-                <span class="brand-name" style="font-size:24px">MirexRidge</span>
+                <span class="brand-name" style="font-size:24px">MirexBroker</span>
             </a>
             <button class="mobile-menu-close" aria-label="Close menu" data-mobile-menu-close>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
@@ -298,7 +298,7 @@
             </div>
         @endauth
         <nav class="mobile-menu-nav" aria-label="Mobile">
-            <a href="/why-mirexridge">Why MirexRidge</a>
+            <a href="/why-mirexridge">Why MirexBroker</a>
             <a href="/products">Products</a>
             <a href="/platforms">Platforms</a>
             <a href="/pricing">Pricing</a>
@@ -358,7 +358,7 @@
                 <source media="(min-width:768px)" srcset="https://www.interactivebrokers.com/images/dam/home/hero-ibkr-home-md.png 991w, https://www.interactivebrokers.com/images/dam/home/hero-ibkr-home-md.webp 991w">
                 <source media="(min-width:576px)" srcset="https://www.interactivebrokers.com/images/dam/home/hero-ibkr-home-sm.png 767w, https://www.interactivebrokers.com/images/dam/home/hero-ibkr-home-sm.webp 767w">
                 <source srcset="https://www.interactivebrokers.com/images/dam/home/hero-ibkr-home-xs.png 575w, https://www.interactivebrokers.com/images/dam/home/hero-ibkr-home-xs.webp 575w">
-                <img src="https://www.interactivebrokers.com/images/dam/home/hero-ibkr-home.png" width="1761" height="1015" alt="MirexRidge trading platforms on desktop, laptop, tablet and mobile" fetchpriority="high">
+                <img src="https://www.interactivebrokers.com/images/dam/home/hero-ibkr-home.png" width="1761" height="1015" alt="MirexBroker trading platforms on desktop, laptop, tablet and mobile" fetchpriority="high">
             </picture>
         </div>
         <div class="hero-fade" aria-hidden="true"></div>
@@ -448,7 +448,7 @@
                 <div class="plan">
                     <div class="plan-head">
                         <div class="for">Occasional Traders</div>
-                        <h3>MirexRidge <span>LITE</span></h3>
+                        <h3>MirexBroker <span>LITE</span></h3>
                     </div>
                     <div class="plan-body">
                         <ul>
@@ -461,7 +461,7 @@
                 <div class="plan featured">
                     <div class="plan-head">
                         <div class="for">Active Traders</div>
-                        <h3>MirexRidge <span>PRO</span></h3>
+                        <h3>MirexBroker <span>PRO</span></h3>
                     </div>
                     <div class="plan-body">
                         <ul>
@@ -482,18 +482,18 @@
         <div class="container">
             <div class="platforms-layout">
                 <div>
-                    <div class="eyebrow"><span class="dot"></span> MirexRidge Platforms</div>
+                    <div class="eyebrow"><span class="dot"></span> MirexBroker Platforms</div>
                     <h2 class="section-title">Institutional-Grade Tools.<br>Built for You.</h2>
                     <p class="section-lead">Lightning-fast, advanced trading platforms for precision and insight &mdash; on any device.</p>
                     <div class="platform-links">
-                        <a href="/platforms">MirexRidge Desktop</a>
+                        <a href="/platforms">MirexBroker Desktop</a>
                         <a href="/platforms">Client Portal</a>
-                        <a href="/platforms">MirexRidge Mobile</a>
+                        <a href="/platforms">MirexBroker Mobile</a>
                         <a href="/platforms">Trader Workstation</a>
                     </div>
                 </div>
                 <div class="platform-art">
-                    <img src="https://www.interactivebrokers.com/images/dam/home/professional-trading-tools.png" alt="MirexRidge trading platforms on desktop, tablet, and mobile devices">
+                    <img src="https://www.interactivebrokers.com/images/dam/home/professional-trading-tools.png" alt="MirexBroker trading platforms on desktop, tablet, and mobile devices">
                 </div>
             </div>
         </div>
@@ -506,7 +506,7 @@
                     <div class="eyebrow"><span class="dot"></span> Financial Strength</div>
                     <h2 class="section-title">Security You Can Trust</h2>
                     <p class="section-lead">Your assets are backed by strong capital, automated risk controls, and a commitment to transparency.</p>
-                    <a class="explore-link" href="/why-mirexridge" style="margin-top:28px">MirexRidge Strength and Security <span aria-hidden="true">›</span></a>
+                    <a class="explore-link" href="/why-mirexridge" style="margin-top:28px">MirexBroker Strength and Security <span aria-hidden="true">›</span></a>
                 </div>
                 <div class="stats">
                     <div class="stat"><div class="k">Trusted by over</div><div class="v">5 Million</div><div class="k">clients worldwide</div></div>
@@ -524,7 +524,7 @@
         <img class="bg" src="https://www.interactivebrokers.com/images/dam/home/bg-page-cta.jpg" alt="">
         <div class="container">
             <h2>Join 5 Million Clients Worldwide</h2>
-            <p>Apply in minutes and experience the global advantage of MirexRidge.</p>
+            <p>Apply in minutes and experience the global advantage of MirexBroker.</p>
             <div class="actions">
                 <a class="btn-primary" href="{{ route('register') }}">Start Trading</a>
             </div>
@@ -550,8 +550,8 @@
                 <div class="footer-col">
                     <h4>Software &amp; Downloads</h4>
                     <a href="/platforms">Trader Workstation</a>
-                    <a href="/platforms">MirexRidge Desktop</a>
-                    <a href="/platforms">MirexRidge Mobile</a>
+                    <a href="/platforms">MirexBroker Desktop</a>
+                    <a href="/platforms">MirexBroker Mobile</a>
                     <a href="/platforms">APIs</a>
                 </div>
                 <div class="footer-col">
@@ -563,7 +563,7 @@
                 </div>
                 <div class="footer-col">
                     <h4>Education</h4>
-                    <a href="/education">MirexRidge Campus</a>
+                    <a href="/education">MirexBroker Campus</a>
                     <a href="/education">Traders' Academy</a>
                     <a href="/education">Traders' Insight</a>
                     <a href="/education">Webinars</a>
@@ -577,11 +577,11 @@
                 </div>
             </div>
             <div class="footer-legal">
-                <p><strong>MirexRidge</strong> is a member NYSE - FINRA - SIPC and regulated by the US Securities and Exchange Commission and the Commodity Futures Trading Commission. Headquarters: One Pickwick Plaza, Greenwich, CT 06830 USA.</p>
-                <p>This is a demo landing page for MirexRidge. Market/product imagery is for demonstration purposes.</p>
+                <p><strong>MirexBroker</strong> is a member NYSE - FINRA - SIPC and regulated by the US Securities and Exchange Commission and the Commodity Futures Trading Commission. Headquarters: One Pickwick Plaza, Greenwich, CT 06830 USA.</p>
+                <p>This is a demo landing page for MirexBroker. Market/product imagery is for demonstration purposes.</p>
             </div>
             <div class="footer-bottom">
-                <div>&copy; {{ date('Y') }} Demo clone. MirexRidge.</div>
+                <div>&copy; {{ date('Y') }} Demo clone. MirexBroker.</div>
                 <div class="links">
                     <a href="/support">Privacy</a>
                     <a href="/support">Disclosures</a>

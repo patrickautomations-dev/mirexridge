@@ -3,9 +3,9 @@
 @section('content')
 <div class="mx-auto max-w-4xl">
     <div class="rounded-xl border border-white/10 bg-[#1f2638] p-8">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">MirexRidge</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">MirexBroker</p>
         <h2 class="mt-2 text-3xl font-extrabold text-white">{{ $heading ?? $title }}</h2>
-        <p class="mt-3 max-w-2xl text-slate-300">{{ $description ?? 'This section is available in your MirexRidge account.' }}</p>
+        <p class="mt-3 max-w-2xl text-slate-300">{{ $description ?? 'This section is available in your MirexBroker account.' }}</p>
         <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div class="rounded-lg border border-white/10 bg-[#232a3d] p-5">
                 <p class="text-sm font-semibold text-white">Account</p>

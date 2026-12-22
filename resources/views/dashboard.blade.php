@@ -269,7 +269,7 @@
         <div class="rounded-xl border border-white/10 bg-[#1f2638] overflow-hidden">
             <div class="border-b border-white/10 px-5 py-4">
                 <h2 class="text-base font-bold text-white">Account Summary</h2>
-                <p class="text-xs text-slate-400">Your MirexRidge profile</p>
+                <p class="text-xs text-slate-400">Your MirexBroker profile</p>
             </div>
             <div class="p-5 space-y-4 text-sm">
                 <div class="flex items-center justify-between gap-4 border-b border-white/5 pb-3">

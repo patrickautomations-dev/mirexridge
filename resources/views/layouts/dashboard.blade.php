@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'Dashboard' }} | MirexRidge</title>
+    <title>{{ $title ?? 'Dashboard' }} | MirexBroker</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,8 +71,8 @@
     <aside class="fixed inset-y-0 left-0 z-40 hidden w-[300px] flex-col border-r border-white/10 bg-[#003049] lg:flex">
         <div class="flex h-20 items-center justify-center border-b border-white/10 px-6">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
-                <img src="{{ asset('images/logo.svg') }}" alt="MirexRidge" class="h-10 w-auto">
-                <span class="text-2xl font-extrabold tracking-tight text-white">MirexRidge</span>
+                <img src="{{ asset('images/logo.svg') }}" alt="MirexBroker" class="h-10 w-auto">
+                <span class="text-2xl font-extrabold tracking-tight text-white">MirexBroker</span>
             </a>
         </div>
         <div class="mx-5 mt-5 rounded-xl border border-white/10 bg-[#1d3557] p-4">
@@ -114,8 +114,8 @@
     <aside id="mobile-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-[285px] -translate-x-full flex-col border-r border-white/10 bg-[#003049] transition-transform duration-300 lg:hidden">
         <div class="flex h-20 items-center justify-between border-b border-white/10 px-5">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-2">
-                <img src="{{ asset('images/logo.svg') }}" alt="MirexRidge" class="h-9 w-auto">
-                <span class="text-xl font-extrabold text-white">MirexRidge</span>
+                <img src="{{ asset('images/logo.svg') }}" alt="MirexBroker" class="h-9 w-auto">
+                <span class="text-xl font-extrabold text-white">MirexBroker</span>
             </a>
             <button id="close-sidebar" type="button" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 text-white" aria-label="Close menu">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -159,7 +159,7 @@
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
                 </button>
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">MirexRidge</p>
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">MirexBroker</p>
                     <h1 class="text-lg font-bold text-white sm:text-xl">{{ $title ?? 'Dashboard' }}</h1>
                 </div>
             </div>

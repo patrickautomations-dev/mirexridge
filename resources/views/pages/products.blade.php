@@ -1,4 +1,4 @@
-@extends('layouts.site', ['title' => 'Stock Trading | MirexRidge Products'])
+@extends('layouts.site', ['title' => 'Stock Trading | MirexBroker Products'])
 
 @section('content')
 <style>
@@ -82,7 +82,7 @@
     <div class="container">
         <div class="eyebrow"><span class="dot"></span> Products</div>
         <h1>Trade Stocks Globally from a Single Screen</h1>
-        <p class="lead">Access global stocks, crypto, forex, and more with powerful trading tools and transparent pricing from one MirexRidge account.</p>
+        <p class="lead">Access global stocks, crypto, forex, and more with powerful trading tools and transparent pricing from one MirexBroker account.</p>
         <div class="actions">
             <a class="btn btn-primary" href="{{ route('register') }}">Open Account</a>
             <a class="btn btn-outline" href="{{ route('page.show', 'pricing') }}" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)">View Pricing</a>
@@ -106,7 +106,7 @@
 <section class="prod-section">
     <div class="container">
         <div class="prod-head">
-            <div class="prod-eyebrow">The MirexRidge Advantage</div>
+            <div class="prod-eyebrow">The MirexBroker Advantage</div>
             <h2>Everything You Need to Trade Stocks With Confidence</h2>
             <p>Transparent pricing, broad market access across stocks, crypto, forex, and more, and professional tools built to help more of your returns stay invested.</p>
         </div>
@@ -167,7 +167,7 @@
                     </li>
                 </ul>
             </div>
-            <div class="media"><img src="{{ asset('images/products/desktop-device.png') }}" alt="MirexRidge trading platform on a laptop"></div>
+            <div class="media"><img src="{{ asset('images/products/desktop-device.png') }}" alt="MirexBroker trading platform on a laptop"></div>
         </div>
     </div>
 </section>
@@ -248,7 +248,7 @@
     <div class="container">
         <div class="prod-head">
             <div class="prod-eyebrow">Learn more</div>
-            <h2>MirexRidge Education and Resources for Stocks</h2>
+            <h2>MirexBroker Education and Resources for Stocks</h2>
             <p>Build your understanding of stock markets, order types, and portfolio management.</p>
         </div>
         <div class="edu-grid">

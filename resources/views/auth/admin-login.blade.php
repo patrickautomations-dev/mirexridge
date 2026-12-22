@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Admin Log In | MirexRidge</title>
+    <title>Admin Log In | MirexBroker</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,15 +53,15 @@
 <body>
 <div class="wrap">
     <div class="top">
-        <a class="brand" href="{{ url('/') }}" aria-label="MirexRidge home">
+        <a class="brand" href="{{ url('/') }}" aria-label="MirexBroker home">
             <img src="{{ asset('images/logo.svg') }}" alt="">
-            <span class="brand-name">MirexRidge</span>
+            <span class="brand-name">MirexBroker</span>
         </a>
     </div>
     <main class="main">
         <div class="card">
             <h1>Admin Log In</h1>
-            <p class="sub">Sign in with your MirexRidge administrator account.</p>
+            <p class="sub">Sign in with your MirexBroker administrator account.</p>
 
             @if ($errors->any())
                 <div class="errors">
@@ -100,7 +100,7 @@
             <a href="{{ route('page.show','about') }}">About</a>
             <a href="{{ route('page.show','pricing') }}">Pricing</a>
         </div>
-        <div>&copy; {{ date('Y') }} MirexRidge</div>
+        <div>&copy; {{ date('Y') }} MirexBroker</div>
     </footer>
 </div>
 @include('smartsupp')

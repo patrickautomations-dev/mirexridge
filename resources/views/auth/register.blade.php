@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Open an Account | MirexRidge</title>
+    <title>Open an Account | MirexBroker</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,9 +85,9 @@
 <body>
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="{{ url('/') }}" aria-label="MirexRidge home">
+        <a class="brand" href="{{ url('/') }}" aria-label="MirexBroker home">
             <img src="{{ asset('images/logo.svg') }}" alt="">
-            <span class="brand-name">MirexRidge</span>
+            <span class="brand-name">MirexBroker</span>
         </a>
         <div class="top-links">
             <span style="color:#666;font-weight:400">Already have an account?</span>
@@ -99,7 +99,7 @@
 <section class="hero">
     <div class="hero-inner">
         <div class="eyebrow"><span class="dot"></span> Open Account</div>
-        <h1>Open a MirexRidge Account</h1>
+        <h1>Open a MirexBroker Account</h1>
         <p class="lead">Create your account to access global markets, powerful trading tools, and competitive pricing in one secure platform.</p>
     </div>
 </section>
@@ -176,7 +176,7 @@
     </div>
 
     <aside class="panel side">
-        <h3>Why MirexRidge</h3>
+        <h3>Why MirexBroker</h3>
         <ul>
             <li>Trade stocks, options, futures, currencies, bonds, and funds.</li>
             <li>Use powerful desktop, web, and mobile platforms.</li>
@@ -194,7 +194,7 @@
     <a href="{{ route('page.show','about') }}">About</a>
     <a href="{{ route('page.show','support') }}">Support</a>
     <a href="{{ route('page.show','pricing') }}">Pricing</a>
-    <span>&copy; {{ date('Y') }} MirexRidge</span>
+    <span>&copy; {{ date('Y') }} MirexBroker</span>
 </footer>
 @include('smartsupp')
 </body>

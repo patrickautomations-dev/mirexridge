@@ -23,7 +23,7 @@ class WelcomeMobileMenuTest extends TestCase
         $response->assertOk()
             ->assertSee('data-mobile-menu-toggle', false)
             ->assertSee('id="mobile-menu"', false)
-            ->assertSee('Why MirexRidge')
+            ->assertSee('Why MirexBroker')
             ->assertSee('Products')
             ->assertSee('Menu User')
             ->assertSee('@menu_user')

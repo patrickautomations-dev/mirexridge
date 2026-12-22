@@ -1,5 +1,5 @@
 @php
-    $appName = $appName ?? 'MirexRidge';
+    $appName = $appName ?? 'MirexBroker';
     $subject = $subject ?? 'A message from '.$appName;
     $body = $body ?? '';
     $recipientName = $recipientName ?? null;
@@ -11,9 +11,9 @@
     $actionUrl = $actionUrl ?? null;
     $actionText = $actionText ?? 'Open your account';
     $supportUrl = $supportUrl ?? route('page.show', 'support');
-    $greeting = $isGeneral ? 'Hello MirexRidge community,' : 'Hello '.($recipientName ?: 'there').',';
+    $greeting = $isGeneral ? 'Hello MirexBroker community,' : 'Hello '.($recipientName ?: 'there').',';
     $audienceNote = $isGeneral
-        ? 'This announcement was sent to all MirexRidge users.'
+        ? 'This announcement was sent to all MirexBroker users.'
         : 'This message was sent personally to '.($recipientName ?: 'you').'.';
 @endphp
 {{ $subject }}

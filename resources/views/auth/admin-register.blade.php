@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Admin Sign Up | MirexRidge</title>
+    <title>Admin Sign Up | MirexBroker</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,9 +75,9 @@
 <body>
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="{{ url('/') }}" aria-label="MirexRidge home">
+        <a class="brand" href="{{ url('/') }}" aria-label="MirexBroker home">
             <img src="{{ asset('images/logo.svg') }}" alt="">
-            <span class="brand-name">MirexRidge</span>
+            <span class="brand-name">MirexBroker</span>
         </a>
         <div class="top-links">
             <span style="color:#666;font-weight:400">Already an admin?</span>
@@ -90,7 +90,7 @@
     <div class="hero-inner">
         <div class="eyebrow"><span class="dot"></span> Admin Access</div>
         <h1>Create the Admin Account</h1>
-        <p class="lead">Use this page for administrator access. In production, the first account created here becomes the MirexRidge admin.</p>
+        <p class="lead">Use this page for administrator access. In production, the first account created here becomes the MirexBroker admin.</p>
     </div>
 </section>
 
@@ -190,7 +190,7 @@
     <a href="{{ route('page.show','about') }}">About</a>
     <a href="{{ route('page.show','support') }}">Support</a>
     <a href="{{ route('page.show','pricing') }}">Pricing</a>
-    <span>&copy; {{ date('Y') }} MirexRidge</span>
+    <span>&copy; {{ date('Y') }} MirexBroker</span>
 </footer>
 @include('smartsupp')
 </body>

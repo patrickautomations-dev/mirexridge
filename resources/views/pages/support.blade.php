@@ -1,4 +1,4 @@
-@extends('layouts.site', ['title' => 'Support for Individuals | MirexRidge'])
+@extends('layouts.site', ['title' => 'Support for Individuals | MirexBroker'])
 
 @section('content')
 @php
@@ -23,16 +23,16 @@ $infoTools = [
 $faqs = [
     ['What is T+1 settlement?', 'T+1 settlement means stock trades settle one business day after the trade date, with cash and securities delivered on the next business day.'],
     ['Where can I find my tax forms?', 'Tax forms and account statements are available in your secure account portal once they are issued for the applicable tax year.'],
-    ['How do I transfer funds to MirexRidge?', 'Sign in and open the Deposit page to review available funding methods and submit a deposit request.'],
+    ['How do I transfer funds to MirexBroker?', 'Sign in and open the Deposit page to review available funding methods and submit a deposit request.'],
     ['How do I change my password?', 'Sign in and open Settings / Reset Password to update your password using your current password for verification.'],
-    ['How do I transfer funds out of MirexRidge?', 'Sign in, confirm your password, and submit a withdrawal request with your preferred payout method and wallet or bank details.'],
-    ['Is there a minimum deposit required?', 'MirexRidge LITE and PRO accounts have USD 0 minimum balance and no account maintenance fee. Payment processing minimums may apply per funding method.'],
+    ['How do I transfer funds out of MirexBroker?', 'Sign in, confirm your password, and submit a withdrawal request with your preferred payout method and wallet or bank details.'],
+    ['Is there a minimum deposit required?', 'MirexBroker LITE and PRO accounts have USD 0 minimum balance and no account maintenance fee. Payment processing minimums may apply per funding method.'],
     ['How do I update my address?', 'Update your contact details from your account profile. Identity verification may be required for certain address changes.'],
     ['How do I convert currency?', 'Eligible accounts can hold and convert between supported currencies from the account portal, subject to available balances and conversion rates.'],
     ['Why am I paying interest?', 'Interest may be charged on margin balances or other borrowed funds. Review your account activity and pricing plan for the applicable rate.'],
     ['What is Pattern Day Trader (PDT)?', 'PDT is a regulatory designation for accounts that execute four or more day trades within five business days, subject to equity requirements.'],
     ['What are my routing details?', 'Deposit and transfer routing details are displayed in the funding section of your account portal after you select a funding method.'],
-    ['Does MirexRidge charge an activity fee?', 'MirexRidge LITE and PRO have USD 0 inactivity and maintenance fees. Third-party or product-specific fees may still apply.'],
+    ['Does MirexBroker charge an activity fee?', 'MirexBroker LITE and PRO have USD 0 inactivity and maintenance fees. Third-party or product-specific fees may still apply.'],
     ['How can I open an account?', 'Select Open Account and complete the application with your contact details, phone number, and required verification information.'],
     ['How do I subscribe to market data?', 'Complimentary real-time US stock and ETF data is included for eligible accounts. Additional market data bundles can be requested from your account portal.'],
 ];
@@ -90,7 +90,7 @@ $faqs = [
     <div class="container">
         <div class="eyebrow"><span class="dot"></span> Support</div>
         <h1>Support for Individual Accounts</h1>
-        <p class="lead">Welcome to MirexRidge Support. Find answers fast, explore guides, or reach our team through your secure Message Center and live chat.</p>
+        <p class="lead">Welcome to MirexBroker Support. Find answers fast, explore guides, or reach our team through your secure Message Center and live chat.</p>
         <div class="actions">
             <a class="btn btn-primary" href="{{ route('login') }}">Visit Message Center</a>
             <a class="btn btn-outline" href="#faqs" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)">Browse All FAQs</a>

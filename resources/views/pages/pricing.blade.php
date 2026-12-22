@@ -1,4 +1,4 @@
-@extends('layouts.site', ['title' => 'Pricing | MirexRidge'])
+@extends('layouts.site', ['title' => 'Pricing | MirexBroker'])
 
 @section('content')
 @php

@@ -4,10 +4,10 @@
 @php
     $currentUser = auth()->user();
     $defaultSignatureName = old('signature_name', $currentUser->name ?: $currentUser->username);
-    $defaultSignatureTitle = old('signature_title', 'MirexRidge Admin');
+    $defaultSignatureTitle = old('signature_title', 'MirexBroker Admin');
     $defaultSignatureEmail = old('signature_email', $currentUser->email);
     $formAction = $isGeneral ? route('admin.emails.send-all') : route('admin.users.email.send', $recipient);
-    $previewGreeting = $isGeneral ? 'Hello MirexRidge community,' : 'Hello '.($recipient->name ?: $recipient->username).',';
+    $previewGreeting = $isGeneral ? 'Hello MirexBroker community,' : 'Hello '.($recipient->name ?: $recipient->username).',';
 @endphp
 
 <header class="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -94,7 +94,7 @@
         <div class="mt-4 overflow-hidden rounded-lg border border-slate-200">
             <div class="flex items-center gap-2 border-b-2 border-[#d1111c] px-4 py-3">
                 <img src="{{ asset('images/logo.svg') }}" alt="" class="h-7 w-7">
-                <span class="text-sm font-bold text-[#121416]">MirexRidge</span>
+                <span class="text-sm font-bold text-[#121416]">MirexBroker</span>
             </div>
             <div class="p-4">
                 <h3 id="preview-subject" class="text-base font-bold text-[#121416]">{{ old('subject', $isGeneral ? 'Your subject line' : 'A message for you') }}</h3>
@@ -104,7 +104,7 @@
                     <p id="preview-signature-name" class="text-xs font-bold text-[#121416]">{{ $defaultSignatureName }}</p>
                     <p id="preview-signature-title" class="text-[11px] text-slate-500">{{ $defaultSignatureTitle }}</p>
                     <p id="preview-signature-email" class="text-[11px] text-[#d1111c]">{{ $defaultSignatureEmail }}</p>
-                    <p class="mt-1 text-[11px] text-slate-400">MirexRidge</p>
+                    <p class="mt-1 text-[11px] text-slate-400">MirexBroker</p>
                 </div>
             </div>
         </div>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ?? 'MirexRidge' }}</title>
+    <title>{{ $title ?? 'MirexBroker' }}</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,12 +49,12 @@
 <body>
 <header class="topbar">
     <div class="container">
-        <a class="brand" href="/" aria-label="MirexRidge home">
+        <a class="brand" href="/" aria-label="MirexBroker home">
             <img src="{{ asset('images/logo.svg') }}" alt="" class="site-logo" aria-hidden="true">
-            <span class="brand-name">MirexRidge</span>
+            <span class="brand-name">MirexBroker</span>
         </a>
         <nav class="nav" aria-label="Primary">
-            <a href="{{ route('page.show','why-mirexridge') }}">Why MirexRidge</a>
+            <a href="{{ route('page.show','why-mirexridge') }}">Why MirexBroker</a>
             <a href="{{ route('page.show','products') }}">Products</a>
             <a href="{{ route('page.show','platforms') }}">Platforms</a>
             <a href="{{ route('page.show','pricing') }}">Pricing</a>
@@ -70,7 +70,7 @@
 <footer class="footer">
     <div class="container">
         <div class="row">
-            <div>&copy; {{ date('Y') }} MirexRidge. All rights reserved.</div>
+            <div>&copy; {{ date('Y') }} MirexBroker. All rights reserved.</div>
             <div style="display:flex;gap:16px;flex-wrap:wrap">
                 <a href="{{ route('page.show','about') }}">About</a>
                 <a href="{{ route('page.show','support') }}">Support</a>

@@ -29,7 +29,7 @@
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <h3 class="text-base font-bold tracking-wide text-white">{{ $plan['name'] }}</h3>
-                        <p class="mt-1 text-xs text-slate-400">MirexRidge managed plan</p>
+                        <p class="mt-1 text-xs text-slate-400">MirexBroker managed plan</p>
                     </div>
                     @if($plan['featured'])
                         <span class="rounded-full bg-[#d1111c] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">Popular</span>

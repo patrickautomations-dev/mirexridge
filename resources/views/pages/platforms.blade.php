@@ -1,17 +1,17 @@
-@extends('layouts.site', ['title' => 'Trading Platforms | MirexRidge'])
+@extends('layouts.site', ['title' => 'Trading Platforms | MirexBroker'])
 
 @section('content')
 @php
 $platformShort = ['Pro Terminal', 'Desktop', 'Mobile', 'Global', 'Web Portal', 'APIs', 'Event Markets', 'Impact'];
 $corePlatforms = [
     [
-        'name' => 'MirexRidge Desktop',
+        'name' => 'MirexBroker Desktop',
         'levels' => ['Beginner', 'Intermediate', 'Advanced'],
         'kind' => 'Desktop',
-        'description' => 'Built for speed and simplicity, MirexRidge Desktop is a fully featured platform for trading stocks, options, forex, and crypto.',
+        'description' => 'Built for speed and simplicity, MirexBroker Desktop is a fully featured platform for trading stocks, options, forex, and crypto.',
         'bestFor' => ['Active traders', 'Options traders', 'Crypto & Forex traders', 'Global investors'],
         'image' => 'desktop.png',
-        'action' => 'Get MirexRidge Desktop',
+        'action' => 'Get MirexBroker Desktop',
         'href' => route('register'),
     ],
     [
@@ -25,19 +25,19 @@ $corePlatforms = [
         'href' => route('login'),
     ],
     [
-        'name' => 'MirexRidge Mobile',
+        'name' => 'MirexBroker Mobile',
         'levels' => ['Intermediate', 'Advanced'],
         'kind' => 'Mobile',
         'description' => 'Trade global markets, manage options, monitor forex pairs, and track crypto with real-time data wherever you are.',
         'bestFor' => ['Intermediate investors', 'Advanced investors', 'Crypto & Forex on the go'],
         'image' => 'mobile.png',
-        'action' => 'Get MirexRidge Mobile',
+        'action' => 'Get MirexBroker Mobile',
         'href' => route('register'),
     ],
 ];
 $specializedPlatforms = [
     [
-        'name' => 'MirexRidge Pro Terminal',
+        'name' => 'MirexBroker Pro Terminal',
         'levels' => ['Intermediate', 'Advanced'],
         'kind' => 'Desktop',
         'description' => 'Our most advanced desktop platform. Configure your workspace, build complex options strategies, run deep analytics, and access global market data in one place.',
@@ -47,17 +47,17 @@ $specializedPlatforms = [
         'href' => route('register'),
     ],
     [
-        'name' => 'MirexRidge Global',
+        'name' => 'MirexBroker Global',
         'levels' => ['Beginner', 'Intermediate'],
         'kind' => 'Mobile',
         'description' => 'A mobile-first app for new and global investors who want simplicity without limits. Trade stocks and ETFs across global markets with straightforward controls.',
         'bestFor' => ['New investors', 'Global stock traders'],
         'image' => 'global.png',
-        'action' => 'Get MirexRidge Global',
+        'action' => 'Get MirexBroker Global',
         'href' => route('register'),
     ],
     [
-        'name' => 'MirexRidge APIs',
+        'name' => 'MirexBroker APIs',
         'levels' => ['Advanced'],
         'kind' => 'Desktop',
         'description' => 'Automate equity, forex, and digital asset strategies through REST, Python, FIX, or our native API. Integrate custom models, connect trading systems, and build proprietary workflows.',
@@ -67,7 +67,7 @@ $specializedPlatforms = [
         'href' => route('page.show', 'support'),
     ],
     [
-        'name' => 'MirexRidge Event Markets',
+        'name' => 'MirexBroker Event Markets',
         'levels' => ['Beginner', 'Intermediate', 'Advanced'],
         'kind' => 'Web',
         'description' => 'Trade event contracts tied to economic indicators, technology trends, and market milestones.',
@@ -77,7 +77,7 @@ $specializedPlatforms = [
         'href' => route('page.show', 'products'),
     ],
     [
-        'name' => 'MirexRidge Impact',
+        'name' => 'MirexBroker Impact',
         'levels' => ['Beginner', 'Intermediate'],
         'kind' => 'Mobile',
         'description' => 'Align investing with your values. Screen companies by environmental and social factors and adjust your portfolio based on what matters to you.',
@@ -116,7 +116,7 @@ $matrix = [
         ['Connections', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'N', 'Y'],
         ['Investment Themes', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'N', 'Y'],
         ['AI News Summaries', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'N', 'Y'],
-        ['Ask MirexRidge', 'N', 'Y', 'N', 'N', 'Y', 'N', 'N', 'N'],
+        ['Ask MirexBroker', 'N', 'Y', 'N', 'N', 'Y', 'N', 'N', 'N'],
         ['Configure Screener with AI', 'N', 'Y', 'N', 'N', 'N', 'N', 'N', 'N'],
         ['Fundamentals Explorer', 'Y', 'Y', 'Y', 'N', 'Y', 'N', 'N', 'N'],
         ['Market Scanners', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'N', 'Y'],
@@ -356,7 +356,7 @@ $matrix = [
         <div class="plat-head">
             <div class="plat-eyebrow">Markets &amp; Instruments</div>
             <h2>Crypto, Forex, and Every Major Market in One Place</h2>
-            <p>Trade digital assets, currencies, equities, derivatives, commodities, and fixed income from a single MirexRidge account.</p>
+            <p>Trade digital assets, currencies, equities, derivatives, commodities, and fixed income from a single MirexBroker account.</p>
         </div>
         <div class="market-grid">
             @foreach ($markets as $market)
@@ -380,7 +380,7 @@ $matrix = [
         <div class="plat-head">
             <div class="plat-eyebrow">Compare Platforms</div>
             <h2>Still Deciding? Explore All Features</h2>
-            <p>Compare supported products, tools, and capabilities across the MirexRidge platform suite.</p>
+            <p>Compare supported products, tools, and capabilities across the MirexBroker platform suite.</p>
         </div>
         @foreach ($matrix as $section)
             <details class="feature-accordion" @if ($loop->first) open @endif>

@@ -24,7 +24,7 @@
                 </ul>
             </div>
             <div class="card">
-                <h3>Get started with MirexRidge</h3>
+                <h3>Get started with MirexBroker</h3>
                 <p>Open an account in minutes and access the tools, markets, and pricing built to help you trade and invest with confidence.</p>
                 <div class="cta-row">
                     <a class="btn btn-primary" href="{{ route('register') }}">Start Application</a>

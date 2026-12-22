@@ -1,4 +1,4 @@
-@extends('layouts.site', ['title' => 'Why MirexRidge | MirexRidge'])
+@extends('layouts.site', ['title' => 'Why MirexBroker | MirexBroker'])
 
 @section('content')
 <style>
@@ -84,7 +84,7 @@
     <div class="container">
         <div class="why-hero-grid">
             <div>
-                <div class="why-kicker"><span class="dot"></span> Why MirexRidge</div>
+                <div class="why-kicker"><span class="dot"></span> Why MirexBroker</div>
                 <h1>Smarter Execution. Lower Costs. Returns That Compound.</h1>
                 <p class="lead">Lower trading costs, powerful tools, advanced execution, and global market access, designed to help more of your returns stay invested and grow over time.</p>
                 <div class="actions">
@@ -93,7 +93,7 @@
                 </div>
                 <p class="why-note">Products, pricing, and market access may vary by account type, location, and eligibility.</p>
             </div>
-            <aside class="why-metrics" aria-label="MirexRidge highlights">
+            <aside class="why-metrics" aria-label="MirexBroker highlights">
                 <h3>Built for long-term performance</h3>
                 <div class="metric">
                     <div class="metric-value">Low <span>costs</span></div>
@@ -132,7 +132,7 @@
             </div>
             <div class="feature-card">
                 <div class="feature-icon">?</div>
-                <h3>Ask MirexRidge</h3>
+                <h3>Ask MirexBroker</h3>
                 <p>Get clear answers about your account, portfolio activity, and platform tools so you can spend less time searching and more time making informed decisions.</p>
             </div>
         </div>
@@ -146,7 +146,7 @@
                 <div class="section-head">
                     <div class="section-eyebrow">True value</div>
                     <h2>The Real Cost of Trading Is Not Just Commissions</h2>
-                    <p>Many brokers promote “free trades” while recovering costs elsewhere. MirexRidge focuses on the full economics of trading, not just the headline price.</p>
+                    <p>Many brokers promote “free trades” while recovering costs elsewhere. MirexBroker focuses on the full economics of trading, not just the headline price.</p>
                 </div>
             </div>
             <div class="feature-card">
@@ -167,12 +167,12 @@
     <div class="container">
         <div class="section-head">
             <div class="section-eyebrow">Built for serious investors</div>
-            <h2>Why Investors Move Their Assets to MirexRidge</h2>
+            <h2>Why Investors Move Their Assets to MirexBroker</h2>
             <p>Investors switch platforms to improve outcomes, not because of marketing claims.</p>
         </div>
         <div class="cards-2">
             <div class="feature-card">
-                <h3>Why clients choose MirexRidge</h3>
+                <h3>Why clients choose MirexBroker</h3>
                 <ul class="check-list">
                     <li>Lower trading and financing costs that can compound over time.</li>
                     <li>Direct access to global markets from one platform.</li>
@@ -204,7 +204,7 @@
                 <div class="section-head" style="margin-bottom:0;">
                     <div class="section-eyebrow">Execution quality</div>
                     <h2>Keep More in Your Portfolio with Smarter Execution</h2>
-                    <p>Execution quality directly impacts what you keep after every trade. MirexRidge is built to help you access efficient pricing and transparent order handling across markets.</p>
+                    <p>Execution quality directly impacts what you keep after every trade. MirexBroker is built to help you access efficient pricing and transparent order handling across markets.</p>
                 </div>
             </div>
             <div>
@@ -247,7 +247,7 @@
         <div class="cards-2">
             <div class="price-card">
                 <div class="price-tag">For occasional investors</div>
-                <h3>MirexRidge Core</h3>
+                <h3>MirexBroker Core</h3>
                 <p>Simple, streamlined pricing for investors who want straightforward access to markets and long-term portfolio growth.</p>
                 <ul class="check-list">
                     <li>Easy account setup and funding.</li>
@@ -257,7 +257,7 @@
             </div>
             <div class="price-card featured">
                 <div class="price-tag">For active traders</div>
-                <h3>MirexRidge Pro</h3>
+                <h3>MirexBroker Pro</h3>
                 <p>Built for active and advanced traders who need deeper tools, tighter control, and professional-grade workflows.</p>
                 <ul class="check-list">
                     <li>Advanced trading tools and order workflows.</li>
@@ -278,7 +278,7 @@
         <div class="section-head">
             <div class="section-eyebrow">Global markets</div>
             <h2>Invest Worldwide With One Platform</h2>
-            <p>Access opportunities beyond a single market. MirexRidge brings global products, funding, and portfolio management into one experience.</p>
+            <p>Access opportunities beyond a single market. MirexBroker brings global products, funding, and portfolio management into one experience.</p>
         </div>
         <div class="market-chips" aria-label="Available products">
             <span class="market-chip">Stocks</span>
@@ -306,7 +306,7 @@
                 <p>Simple portfolio tools and a clean experience across web and mobile.</p>
                 <ul class="platform-list">
                     <li>Client Portal</li>
-                    <li>MirexRidge Mobile</li>
+                    <li>MirexBroker Mobile</li>
                     <li>Simple account management</li>
                 </ul>
             </div>
@@ -329,7 +329,7 @@
             <div>
                 <div class="section-head" style="margin-bottom:0;">
                     <div class="section-eyebrow">Education</div>
-                    <h2>Level Up With MirexRidge Education</h2>
+                    <h2>Level Up With MirexBroker Education</h2>
                     <p>Education designed for real-world investing, from first steps to advanced market concepts.</p>
                 </div>
             </div>
@@ -377,28 +377,28 @@
         <div class="section-head">
             <div class="section-eyebrow">FAQ</div>
             <h2>Frequently Asked Questions</h2>
-            <p>Common questions about trading and investing with MirexRidge.</p>
+            <p>Common questions about trading and investing with MirexBroker.</p>
         </div>
         <div class="faq-list">
             <details class="faq-item">
-                <summary>Why choose MirexRidge over other brokers?</summary>
-                <p>MirexRidge combines transparent pricing, global market access, and powerful trading technology in one platform. It is built for both long-term investors and active traders who want efficiency and control.</p>
+                <summary>Why choose MirexBroker over other brokers?</summary>
+                <p>MirexBroker combines transparent pricing, global market access, and powerful trading technology in one platform. It is built for both long-term investors and active traders who want efficiency and control.</p>
             </details>
             <details class="faq-item">
-                <summary>Is MirexRidge suitable for beginners and experienced investors?</summary>
-                <p>Yes. MirexRidge supports simple investing workflows for beginners while also offering advanced tools, reporting, and multi-asset capabilities for experienced traders.</p>
+                <summary>Is MirexBroker suitable for beginners and experienced investors?</summary>
+                <p>Yes. MirexBroker supports simple investing workflows for beginners while also offering advanced tools, reporting, and multi-asset capabilities for experienced traders.</p>
             </details>
             <details class="faq-item">
                 <summary>Can I manage my investments in one place?</summary>
-                <p>Yes. MirexRidge brings account funding, trading, portfolio monitoring, and transaction history into one integrated experience.</p>
+                <p>Yes. MirexBroker brings account funding, trading, portfolio monitoring, and transaction history into one integrated experience.</p>
             </details>
             <details class="faq-item">
-                <summary>What products can I trade with MirexRidge?</summary>
-                <p>MirexRidge provides access to major asset classes including stocks, ETFs, options, futures, bonds, currencies, mutual funds, and metals, subject to eligibility and market availability.</p>
+                <summary>What products can I trade with MirexBroker?</summary>
+                <p>MirexBroker provides access to major asset classes including stocks, ETFs, options, futures, bonds, currencies, mutual funds, and metals, subject to eligibility and market availability.</p>
             </details>
             <details class="faq-item">
                 <summary>How do I get started?</summary>
-                <p>Create an account, complete your profile, fund your wallet, and start exploring markets and tools from your MirexRidge dashboard.</p>
+                <p>Create an account, complete your profile, fund your wallet, and start exploring markets and tools from your MirexBroker dashboard.</p>
             </details>
         </div>
     </div>

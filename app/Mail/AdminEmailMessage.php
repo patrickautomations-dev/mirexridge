@@ -47,7 +47,7 @@ class AdminEmailMessage extends Mailable
                 'body' => $this->messageBody,
                 'recipientName' => $this->recipientName,
                 'isGeneral' => $this->isGeneral,
-                'senderName' => $this->signatureName ?: config('mail.from.name', 'MirexRidge'),
+                'senderName' => $this->signatureName ?: config('mail.from.name', 'MirexBroker'),
                 'signatureName' => $this->signatureName,
                 'signatureTitle' => $this->signatureTitle,
                 'signatureEmail' => $this->signatureEmail,

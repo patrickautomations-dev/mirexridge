@@ -10,7 +10,7 @@
     <div class="mb-6">
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">Account</p>
         <h1 class="mt-2 text-[30px] font-semibold leading-[1.2] text-white sm:text-[36px]">Profile</h1>
-        <p class="mt-2 text-sm text-slate-400">Manage your MirexRidge account details and security.</p>
+        <p class="mt-2 text-sm text-slate-400">Manage your MirexBroker account details and security.</p>
     </div>
 
     <div class="grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start">

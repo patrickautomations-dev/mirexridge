@@ -40,7 +40,7 @@ class PricingPageTest extends TestCase
             ->assertSee('40%')
             ->assertSee('5%')
             ->assertDontSee('Frequently Asked Questions')
-            ->assertDontSee('MirexRidge LITE')
-            ->assertDontSee('MirexRidge PRO');
+            ->assertDontSee('MirexBroker LITE')
+            ->assertDontSee('MirexBroker PRO');
     }
 }

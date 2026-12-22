@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'Dashboard' }} | MirexRidge</title>
+    <title>{{ $title ?? 'Dashboard' }} | MirexBroker</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,9 +177,9 @@
         <div class="flex h-16 shrink-0 items-center gap-3 border-b border-white/5 px-4">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
                 <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-white">
-                    <img src="{{ asset('images/logo.svg') }}" alt="MirexRidge" class="h-6 w-auto">
+                    <img src="{{ asset('images/logo.svg') }}" alt="MirexBroker" class="h-6 w-auto">
                 </span>
-                <span class="text-sm font-bold text-white">MirexRidge</span>
+                <span class="text-sm font-bold text-white">MirexBroker</span>
             </a>
         </div>
         <nav class="flex flex-1 flex-col overflow-y-auto px-3 py-3 text-[11px]" aria-label="Admin navigation">
@@ -234,7 +234,7 @@
                     Logout
                 </button>
             </form>
-            <p class="px-3 pt-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/35">MirexRidge Admin</p>
+            <p class="px-3 pt-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/35">MirexBroker Admin</p>
         </div>
     </aside>
 
@@ -243,9 +243,9 @@
         <div class="flex h-16 shrink-0 items-center justify-between border-b border-white/5 px-4">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
                 <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-white">
-                    <img src="{{ asset('images/logo.svg') }}" alt="MirexRidge" class="h-6 w-auto">
+                    <img src="{{ asset('images/logo.svg') }}" alt="MirexBroker" class="h-6 w-auto">
                 </span>
-                <span class="text-sm font-bold text-white">MirexRidge</span>
+                <span class="text-sm font-bold text-white">MirexBroker</span>
             </a>
             <button type="button" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 text-slate-200" data-admin-menu-close aria-label="Close menu">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"></path></svg>

@@ -24,7 +24,7 @@
                 <p class="text-sm font-semibold text-white">Balance: <span class="text-[#4ade80]">${{ number_format((float)(auth()->user()->balance ?? 0), 2) }}</span></p>
 
                 <div class="mt-8">
-                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">MirexRidge</p>
+                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">MirexBroker</p>
                     <h2 class="mt-2 text-4xl font-medium leading-tight tracking-tight text-white sm:text-5xl">Withdraw Crypto</h2>
                     <p class="mt-4 max-w-sm text-sm leading-6 text-slate-400">Request a secure withdrawal to your crypto wallet. Make sure your receiving address and network are correct.</p>
 

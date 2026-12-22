@@ -288,14 +288,14 @@ Route::get('/{slug}', function (string $slug) {
     }
 
     $pages = [
-        'why-mirexridge' => ['title' => 'Why MirexRidge', 'eyebrow' => 'Why MirexRidge', 'heading' => 'Lower Costs. Better Returns.', 'lead' => 'MirexRidge gives traders and investors access to global markets, powerful platforms, and competitive pricing built for performance.', 'items' => ['Global market access across stocks, options, futures, currencies, bonds, and funds', 'Powerful desktop, web, and mobile trading platforms', 'Transparent pricing and margin rates designed for active and long-term investors', 'Security and risk practices built to protect client assets']],
-        'products' => ['title' => 'Products', 'eyebrow' => 'Products', 'heading' => 'Access Global Products in One Platform', 'lead' => 'Trade and invest across major asset classes from a single MirexRidge account.', 'items' => ['Stocks & ETFs', 'Options & Futures', 'Currencies & Metals', 'Bonds, Mutual Funds & More']],
-        'platforms' => ['title' => 'Platforms', 'eyebrow' => 'Platforms', 'heading' => 'Institutional-Grade Tools. Built for You.', 'lead' => 'Use fast, reliable platforms built for precision and insight on desktop, web, and mobile.', 'items' => ['MirexRidge Desktop', 'Client Portal', 'MirexRidge Mobile', 'Trader Workstation']],
+        'why-mirexridge' => ['title' => 'Why MirexBroker', 'eyebrow' => 'Why MirexBroker', 'heading' => 'Lower Costs. Better Returns.', 'lead' => 'MirexBroker gives traders and investors access to global markets, powerful platforms, and competitive pricing built for performance.', 'items' => ['Global market access across stocks, options, futures, currencies, bonds, and funds', 'Powerful desktop, web, and mobile trading platforms', 'Transparent pricing and margin rates designed for active and long-term investors', 'Security and risk practices built to protect client assets']],
+        'products' => ['title' => 'Products', 'eyebrow' => 'Products', 'heading' => 'Access Global Products in One Platform', 'lead' => 'Trade and invest across major asset classes from a single MirexBroker account.', 'items' => ['Stocks & ETFs', 'Options & Futures', 'Currencies & Metals', 'Bonds, Mutual Funds & More']],
+        'platforms' => ['title' => 'Platforms', 'eyebrow' => 'Platforms', 'heading' => 'Institutional-Grade Tools. Built for You.', 'lead' => 'Use fast, reliable platforms built for precision and insight on desktop, web, and mobile.', 'items' => ['MirexBroker Desktop', 'Client Portal', 'MirexBroker Mobile', 'Trader Workstation']],
         'pricing' => ['title' => 'Pricing', 'eyebrow' => 'Pricing', 'heading' => 'Pricing for Any Trading Style', 'lead' => 'Simple, competitive pricing with low commissions, margin rates, and strong cash interest.', 'items' => ['Low commissions for active traders', 'Simple pricing for occasional traders', 'Competitive margin rates', 'Interest on eligible uninvested cash']],
         'education' => ['title' => 'Education', 'eyebrow' => 'Education', 'heading' => 'Learn. Practice. Trade.', 'lead' => 'Build confidence with market education, platform guides, and practical trading resources.', 'items' => ['Trading lessons and courses', 'Webinars and market commentary', 'Platform how-to guides', 'Glossary and market concepts']],
         'support' => ['title' => 'Support', 'eyebrow' => 'Support', 'heading' => 'Support When You Need It', 'lead' => 'Get help with accounts, funding, platforms, and trading questions.', 'items' => ['Account opening & funding', 'Platform and trading help', 'Security and account access', 'FAQs and guides']],
-        'about' => ['title' => 'About Us', 'eyebrow' => 'About MirexRidge', 'heading' => 'Built for Global Traders', 'lead' => 'MirexRidge combines technology, market access, and strong risk practices to support confident investing.', 'items' => ['Global market access', 'Trusted security practices', 'Innovative trading technology', 'Client-focused service']],
-        'awards' => ['title' => 'Awards', 'eyebrow' => 'Recognition', 'heading' => 'Recognized by Industry Leaders', 'lead' => 'MirexRidge is built around the value, tools, and access traders expect.', 'items' => ['Best Online Broker', '#1 Professional Trading', 'Best for Advanced Traders', '#1 Overall Online Broker']],
+        'about' => ['title' => 'About Us', 'eyebrow' => 'About MirexBroker', 'heading' => 'Built for Global Traders', 'lead' => 'MirexBroker combines technology, market access, and strong risk practices to support confident investing.', 'items' => ['Global market access', 'Trusted security practices', 'Innovative trading technology', 'Client-focused service']],
+        'awards' => ['title' => 'Awards', 'eyebrow' => 'Recognition', 'heading' => 'Recognized by Industry Leaders', 'lead' => 'MirexBroker is built around the value, tools, and access traders expect.', 'items' => ['Best Online Broker', '#1 Professional Trading', 'Best for Advanced Traders', '#1 Overall Online Broker']],
     ];
 
     if (isset($pages[$slug])) {
@@ -306,9 +306,9 @@ Route::get('/{slug}', function (string $slug) {
 
     return view('pages.show', ['page' => [
         'title' => $title,
-        'eyebrow' => 'MirexRidge',
+        'eyebrow' => 'MirexBroker',
         'heading' => $title,
-        'lead' => 'This MirexRidge page is part of the demo experience. Explore our products, platforms, pricing, and account options.',
+        'lead' => 'This MirexBroker page is part of the demo experience. Explore our products, platforms, pricing, and account options.',
         'items' => ['Secure account access', 'Global market products', 'Powerful trading platforms', 'Competitive pricing'],
     ]]);
 })->where('slug', '[A-Za-z0-9\-]+')->name('page.show');

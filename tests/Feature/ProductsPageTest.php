@@ -16,7 +16,7 @@ class ProductsPageTest extends TestCase
             ->assertSee('>Forex</a>', false)
             ->assertSee('Trade BTC, ETH, USDT, and other supported crypto assets')
             ->assertSee('Access major, minor, and emerging-market forex pairs')
-            ->assertSee('The MirexRidge Advantage', false)
+            ->assertSee('The MirexBroker Advantage', false)
             ->assertSee('Choose the Plan That Fits Your Deposit')
             ->assertSee('Basic plan')
             ->assertSee('Standard plan')
